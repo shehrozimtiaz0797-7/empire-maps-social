@@ -482,5 +482,13 @@
     "ig_media_id": null,
     "posted_utc": "2026-12-06T01:30Z",
     "ig_error": "401 access token invalidated (session changed) - reconnect Instagram in Composio"
+  },
+  {
+    "title": "The Greatest European Empires at Their Peak \ud83c\udf0d",
+    "youtube_url": "https://youtube.com/shorts/JV_PLkXdndA",
+    "fb_video_id": "2255871338606216",
+    "ig_media_id": null,
+    "posted_utc": "2026-12-06T05:31Z",
+    "ig_error": "401 access token invalidated (session changed) - reconnect Instagram in Composio (2nd run in a row)"
   }
 ]
