@@ -27,9 +27,9 @@ PAGE_ID = "1400973856439976"          # Facebook Page "Empire Maps"
 IG_USER_ID = "30461097920156749"      # Instagram @empiremaps01 (Business)
 
 KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()
-# Composio account ids of the Empire Maps connections (not secret; a secret with the same name overrides them)
-FB_ACC = os.environ.get("COMPOSIO_FB_ACCOUNT", "").strip() or "facebook_retame-seta"
-IG_ACC = os.environ.get("COMPOSIO_IG_ACCOUNT", "").strip() or "instagram_partly-deul"
+# Optional: which Composio connection to use (default: the only Facebook / Instagram connection under the key)
+FB_ACC = os.environ.get("COMPOSIO_FB_ACCOUNT", "").strip() 
+IG_ACC = os.environ.get("COMPOSIO_IG_ACCOUNT", "").strip() 
 USER = os.environ.get("COMPOSIO_USER_ID", "").strip()
 MODE = os.environ.get("MODE", "post").strip() or "post"
 REEL_URL = os.environ["REEL_URL"]
