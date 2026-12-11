@@ -1,0 +1,16 @@
+name: Connect apps to Composio (GitHub mode)
+
+# Prints sign-in links (valid ~10 minutes) for YouTube, Facebook and Instagram under the COMPOSIO_API_KEY account,
+# and shows which ones are already connected. Run it by hand from the Actions tab.
+on:
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Show connections and sign-in links
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+        run: python connect_apps.py
