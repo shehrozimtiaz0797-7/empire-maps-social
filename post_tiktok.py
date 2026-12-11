@@ -53,7 +53,7 @@ def tiktok_channel():
 
 def caption(meta):
     # TikTok has no clickable links in captions: keep the title, the YouTube handle and the hashtags
-    text = meta.get("caption") or meta["title"]
+    text = meta.get("tiktok_caption") or meta.get("caption") or meta["title"]
     return text[:2000]
 
 
