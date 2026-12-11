@@ -5,7 +5,7 @@ It does what the Claude scheduled task "Empire Maps -> Facebook & Instagram reel
 Composio REST API (same Facebook / Instagram connections as before).
 
 Secrets (repo Settings -> Secrets and variables -> Actions):
-  COMPOSIO_API_KEY      Composio API key (dashboard -> Settings -> API keys)
+  COMPOSIO_API_KEY      Composio consumer key (starts with ck_), used with the Composio MCP endpoint
   COMPOSIO_FB_ACCOUNT   optional: Facebook connection id (default: facebook_retame-seta)
   COMPOSIO_IG_ACCOUNT   optional: Instagram connection id (default: instagram_partly-deul)
   COMPOSIO_USER_ID      optional: the Composio user id the connections belong to
@@ -25,7 +25,6 @@ import urllib.request
 
 PAGE_ID = "1400973856439976"          # Facebook Page "Empire Maps"
 IG_USER_ID = "30461097920156749"      # Instagram @empiremaps01 (Business)
-API = "https://backend.composio.dev/api/v3/tools/execute/"
 
 KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()
 # Composio account ids of the Empire Maps connections (not secret; a secret with the same name overrides them)
@@ -36,27 +35,7 @@ MODE = os.environ.get("MODE", "post").strip() or "post"
 REEL_URL = os.environ["REEL_URL"]
 
 
-def run(slug, account, args, tries=3):
-    body = {"connected_account_id": account, "arguments": args}
-    if USER:
-        body["user_id"] = USER
-    req = urllib.request.Request(API + slug, data=json.dumps(body).encode(), method="POST",
-                                 headers={"x-api-key": KEY, "Content-Type": "application/json"})
-    for a in range(tries):
-        try:
-            with urllib.request.urlopen(req, timeout=300) as r:
-                out = json.loads(r.read().decode())
-        except urllib.error.HTTPError as e:
-            out = {"successful": False, "error": f"HTTP {e.code}: {e.read().decode()[:400]}"}
-            if e.code < 500:
-                return out
-        except Exception as e:  # network hiccup
-            out = {"successful": False, "error": repr(e)}
-        if out.get("successful"):
-            return out
-        print(f"  {slug} try {a + 1} failed: {str(out.get('error'))[:300]}")
-        time.sleep(20 * (a + 1))
-    return out
+from composio_mcp import run  # noqa: E402  (Composio MCP with the ck_ consumer key)
 
 
 def find(d, *keys):
