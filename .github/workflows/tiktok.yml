@@ -1,0 +1,54 @@
+name: TikTok via Buffer
+
+# Sends the newest Empire Maps reel (the one on the "reels" branch, made for Facebook/Instagram) to TikTok
+# through Buffer, 3 times a day. Works the same whether Claude or GitHub posts the FB/IG reels.
+# Never posts the same reel twice (tiktok_posted.json). Manual run: choose mode "test" for a Buffer draft only.
+on:
+  schedule:
+    - cron: "45 19 * * *"   # 03:45 MY, after the 03:25 reel
+    - cron: "45 1 * * *"    # 09:45 MY
+    - cron: "45 15 * * *"   # 23:45 MY
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post = publish on TikTok, test = Buffer draft only"
+        type: choice
+        options: [test, post]
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-tiktok
+  cancel-in-progress: false
+
+jobs:
+  tiktok:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Newest reel
+        id: reel
+        run: |
+          sha=$(git ls-remote origin refs/heads/reels | cut -f1)
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/$sha/meta.json" -o reel_meta.json
+          cat reel_meta.json | head -c 300; echo
+      - name: Send to TikTok through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'post' }}
+          META_FILE: reel_meta.json
+          REEL_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.reel.outputs.sha }}/reel.mp4
+        run: python post_tiktok.py
+      - name: Save tiktok_posted.json
+        if: always()
+        run: |
+          git config user.name social-bot
+          git config user.email social-bot@users.noreply.github.com
+          [ -f tiktok_posted.json ] || exit 0
+          git add tiktok_posted.json
+          git commit -qm "tiktok $(date -u +%F-%H%M)" || { echo "nothing new"; exit 0; }
+          git pull -q --rebase && git push -q
