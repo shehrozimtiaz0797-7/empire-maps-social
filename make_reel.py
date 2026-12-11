@@ -64,11 +64,22 @@ subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "tmp/final.mp4", "-i
                 "[a][a1][b][a2]concat=n=2:v=1:a=1[v][au]" % (W, H),
                 "-map", "[v]", "-map", "[au]", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                 "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "out/reel.mp4"], check=True)
+# TikTok version (owner, 11 Dec): no YouTube banner and no YouTube end card (TikTok's own buttons cover the top),
+# and the whole picture moved down a little (shrunk to 94% on a blurred copy) so the title sits below TikTok's top bar.
+S = 0.94
+subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", "tmp/final.mp4",
+                "-filter_complex",
+                "[0:v]split[m][bg];[bg]scale=%d:%d,boxblur=24:2[bgb];[m]scale=%d:%d[fg];"
+                "[bgb][fg]overlay=(W-w)/2:H-h,fps=30,format=yuv420p,setsar=1[v]" % (W, H, int(W * S) // 2 * 2, int(H * S) // 2 * 2),
+                "-map", "[v]", "-map", "0:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", "out/tiktok.mp4"], check=True)
+
 tags = " ".join("#" + re.sub(r"[^A-Za-z0-9]", "", t) for t in (script.get("tags") or [])[:6] if re.sub(r"[^A-Za-z0-9]", "", t))
 meta = {
     "title": script.get("title", ""),
     "youtube_url": yt,
     "caption": f"{script.get('title', '')}\n\n▶ Watch more empire maps on YouTube: {HANDLE}\n\n#history #maps #empire #historymaps {tags}\n\nMap borders: historical-basemaps (A. Ourednik). Narration: AI voice.",
+    "tiktok_caption": f"{script.get('title', '')}\n\n#history #maps #empire #historytok #fyp",
     "fb_description": f"▶ Full video on YouTube: {yt}\n\n{script.get('title', '')}\n\n🔔 Subscribe for a new empire map every day: https://youtube.com/{HANDLE}?sub_confirmation=1\n\n#history #maps #empire\n\nMap borders: historical-basemaps (A. Ourednik). Narration: AI voice.",
 }
 json.dump(meta, open("out/meta.json", "w"), indent=1, ensure_ascii=False)
