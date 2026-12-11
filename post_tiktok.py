@@ -75,7 +75,7 @@ def main():
     schedulingType: automatic,
     mode: shareNow,
     %s
-    assets: { videos: [ { url: %s } ] }
+    assets: [ { video: { url: %s } } ]
   }) {
     ... on PostActionSuccess { post { id status } }
     ... on MutationError { message }
