@@ -23,33 +23,21 @@ Likha: 11 Dec 2026. Owner: Shehroz. Claude Max plan 13 Dec ko khatam ho raha hai
 1. composio.dev par login karein (wohi account jo Claude se juda hai).
 2. Settings → API Keys → key copy karein. **Chat mein kabhi na bhejein.**
 
-### 2. Connected account IDs
-Composio dashboard → Connected Accounts. Wahan har connection ka ID hota hai (`ca_...` se shuru hota hai):
-- Facebook (Empire Maps Page)
-- Instagram (@empiremaps01)
-- YouTube (Empire Maps channel)
-
-### 3. GitHub Secrets
-Har repo mein: Settings → Secrets and variables → Actions → **New repository secret**
-
-**empire-maps-social**
-- `COMPOSIO_API_KEY`
-- `COMPOSIO_FB_ACCOUNT` (Facebook ka `ca_...`)
-- `COMPOSIO_IG_ACCOUNT` (Instagram ka `ca_...`)
-
-**empire-maps-pipeline**
-- `COMPOSIO_API_KEY`
-- `COMPOSIO_YT_ACCOUNT` (YouTube ka `ca_...`)
+### 2. GitHub Secrets (sirf 1 secret, 2 repos mein)
+Connection IDs code mein pehle se hain, unhe dhundne ki zaroorat nahi.
+Dono repos mein: Settings → Secrets and variables → Actions → **New repository secret**
+- **empire-maps-social:** Name `COMPOSIO_API_KEY`, Secret = Composio key
+- **empire-maps-pipeline:** Name `COMPOSIO_API_KEY`, Secret = Composio key
 
 **malaysia-student-life:** koi secret nahi chahiye.
 
-### 4. Pehle test karein
+### 3. Pehle test karein
 1. empire-maps-social → Actions → "Post reels to Facebook & Instagram (GitHub mode)".
 2. **Run workflow** dabayen, mode = **test** rakhein.
 3. Test mode mein Facebook par sirf draft banta hai aur Instagram par kuch publish nahi hota.
 4. Log mein "Facebook: OK" aur "Instagram container OK" aana chahiye.
 
-### 5. Switch on
+### 4. Switch on
 Teeno repos mein: Settings → Secrets and variables → Actions → **Variables** tab → New variable:
 - Name: `RUN_ON_GITHUB`
 - Value: `true`
@@ -58,7 +46,7 @@ Ab schedule se reels, playlist aur Malaysia backup GitHub par chalenge.
 
 **Zaroori:** GitHub mode on karne ke baad Claude ki purani scheduled tasks band honi chahiye, warna reels do baar post hongi. Plan khatam hone par wo khud band ho jaati hain.
 
-### 6. Wapas Option A par jaana ho
+### 5. Wapas Option A par jaana ho
 `RUN_ON_GITHUB` variable delete kar dein ya `false` kar dein.
 
 ## Naye Claude account (Pro) mein roz ki check
@@ -78,5 +66,5 @@ Ab schedule se reels, playlist aur Malaysia backup GitHub par chalenge.
 |---|---|
 | YouTube upload `invalid_grant` | Refresh token expire. OAuth Playground se naya token banayein, aur us repo ka secret `YT_REFRESH_TOKEN` update karein. |
 | Gemini 403 "free tier not available" | AI Studio mein us project ki nayi key banayein jo kaam kar raha hai, phir secret `GEMINI_API_KEY` update karein. |
-| FB/IG post fail | Composio mein Facebook/Instagram dobara connect karein. Agar ID badal jaye to secrets mein naya `ca_...` daalein. |
+| FB/IG post fail | Composio mein Facebook/Instagram dobara connect karein. Agar connection ka ID badal jaye to Claude se post_reel.py mein naya ID daalne ko kahein. |
 | Run fail | GitHub → Actions → run → log dekhein. Ya Claude ko log dikhayein. |
