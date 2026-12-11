@@ -57,7 +57,7 @@ def find(d, *keys):
 
 
 def main():
-    if not (KEY and FB_ACC and IG_ACC):
+    if not KEY:
         sys.exit("Missing secret COMPOSIO_API_KEY.")
     meta = json.load(open("out/meta.json"))
     posted = json.load(open("posted.json"))
