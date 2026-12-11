@@ -1,0 +1,69 @@
+name: Post reels to Facebook & Instagram (GitHub mode)
+
+# Backup of the Claude scheduled task "Empire Maps -> Facebook & Instagram reels" (11 Dec 2026).
+# The schedule only does something when the repo VARIABLE RUN_ON_GITHUB is "true"
+# (Settings -> Secrets and variables -> Actions -> Variables). While Claude posts the reels, leave it unset,
+# otherwise reels would be posted twice. A manual run (Actions tab -> Run workflow) always works;
+# choose mode "test" to try it without publishing anything.
+on:
+  schedule:
+    - cron: "25 19 * * *"   # 03:25 MY
+    - cron: "25 1 * * *"    # 09:25 MY
+    - cron: "25 5 * * *"    # 13:25 MY
+    - cron: "25 15 * * *"   # 23:25 MY
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "post = publish for real, test = Facebook draft + Instagram container only"
+        type: choice
+        options: [test, post]
+        default: test
+
+permissions:
+  contents: write
+
+concurrency:
+  group: social-reels
+  cancel-in-progress: false
+
+jobs:
+  reel:
+    if: github.event_name == 'workflow_dispatch' || vars.RUN_ON_GITHUB == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core > /dev/null
+          pip install -q pillow
+      - name: Make the reel
+        run: python make_reel.py
+      - name: Put the reel on the 'reels' branch
+        id: reels
+        run: |
+          cd out
+          git init -q -b reels
+          git add .
+          git -c user.name=social-bot -c user.email=social-bot@users.noreply.github.com commit -qm "reel $(date -u +%F-%H%M)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" reels
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Post to Facebook and Instagram
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          COMPOSIO_FB_ACCOUNT: ${{ secrets.COMPOSIO_FB_ACCOUNT }}
+          COMPOSIO_IG_ACCOUNT: ${{ secrets.COMPOSIO_IG_ACCOUNT }}
+          COMPOSIO_USER_ID: ${{ secrets.COMPOSIO_USER_ID }}
+          MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'post' }}
+          # commit-pinned link: always this run's reel, never a cached older one
+          REEL_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.reels.outputs.sha }}/reel.mp4
+        run: python post_reel.py
+      - name: Save posted.json
+        if: always()
+        run: |
+          git config user.name social-bot
+          git config user.email social-bot@users.noreply.github.com
+          git add posted.json
+          git commit -qm "posted $(date -u +%F-%H%M) (github mode)" || { echo "nothing new"; exit 0; }
+          git pull -q --rebase && git push -q
