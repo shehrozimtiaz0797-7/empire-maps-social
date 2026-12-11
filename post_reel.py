@@ -6,8 +6,8 @@ Composio REST API (same Facebook / Instagram connections as before).
 
 Secrets (repo Settings -> Secrets and variables -> Actions):
   COMPOSIO_API_KEY      Composio API key (dashboard -> Settings -> API keys)
-  COMPOSIO_FB_ACCOUNT   connected account id of the Facebook connection (starts with "ca_")
-  COMPOSIO_IG_ACCOUNT   connected account id of the Instagram connection (starts with "ca_")
+  COMPOSIO_FB_ACCOUNT   optional: Facebook connection id (default: facebook_retame-seta)
+  COMPOSIO_IG_ACCOUNT   optional: Instagram connection id (default: instagram_partly-deul)
   COMPOSIO_USER_ID      optional: the Composio user id the connections belong to
 
 Env:
@@ -28,8 +28,9 @@ IG_USER_ID = "30461097920156749"      # Instagram @empiremaps01 (Business)
 API = "https://backend.composio.dev/api/v3/tools/execute/"
 
 KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()
-FB_ACC = os.environ.get("COMPOSIO_FB_ACCOUNT", "").strip()
-IG_ACC = os.environ.get("COMPOSIO_IG_ACCOUNT", "").strip()
+# Composio account ids of the Empire Maps connections (not secret; a secret with the same name overrides them)
+FB_ACC = os.environ.get("COMPOSIO_FB_ACCOUNT", "").strip() or "facebook_retame-seta"
+IG_ACC = os.environ.get("COMPOSIO_IG_ACCOUNT", "").strip() or "instagram_partly-deul"
 USER = os.environ.get("COMPOSIO_USER_ID", "").strip()
 MODE = os.environ.get("MODE", "post").strip() or "post"
 REEL_URL = os.environ["REEL_URL"]
@@ -78,7 +79,7 @@ def find(d, *keys):
 
 def main():
     if not (KEY and FB_ACC and IG_ACC):
-        sys.exit("Missing secrets: COMPOSIO_API_KEY, COMPOSIO_FB_ACCOUNT and COMPOSIO_IG_ACCOUNT are needed.")
+        sys.exit("Missing secret COMPOSIO_API_KEY.")
     meta = json.load(open("out/meta.json"))
     posted = json.load(open("posted.json"))
     if MODE == "post" and any(p.get("title") == meta["title"] for p in posted):
