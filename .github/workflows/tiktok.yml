@@ -34,6 +34,8 @@ jobs:
         run: |
           sha=$(git ls-remote origin refs/heads/reels | cut -f1)
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          # TikTok version if the reel was made after 11 Dec, else the Facebook/Instagram one
+          if curl -fsI "https://raw.githubusercontent.com/${{ github.repository }}/$sha/tiktok.mp4" > /dev/null; then echo "file=tiktok.mp4" >> "$GITHUB_OUTPUT"; else echo "file=reel.mp4" >> "$GITHUB_OUTPUT"; fi
           curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/$sha/meta.json" -o reel_meta.json
           cat reel_meta.json | head -c 300; echo
       - name: Send to TikTok through Buffer
@@ -41,7 +43,7 @@ jobs:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
           MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'post' }}
           META_FILE: reel_meta.json
-          REEL_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.reel.outputs.sha }}/reel.mp4
+          REEL_URL: https://raw.githubusercontent.com/${{ github.repository }}/${{ steps.reel.outputs.sha }}/${{ steps.reel.outputs.file }}
         run: python post_tiktok.py
       - name: Save tiktok_posted.json
         if: always()
