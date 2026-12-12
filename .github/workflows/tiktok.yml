@@ -32,14 +32,12 @@ jobs:
   tiktok:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # The midday reel (made 05:25 UTC = 13:25 MY) is skipped to keep 3 posts a day. Skipped, not failed, so no
+    # "Run failed" email (12 Dec: the old step failed on purpose and GitHub emailed the owner).
+    if: >-
+      github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' &&
+      !contains(github.event.workflow_run.created_at, 'T05:') && !contains(github.event.workflow_run.created_at, 'T06:'))
     steps:
-      - name: Skip the midday reel (3 posts a day)
-        if: github.event_name == 'workflow_run'
-        run: |
-          H=$(TZ=Asia/Kuala_Lumpur date +%H)
-          echo "MY hour $H"
-          if [ "$H" = "13" ] || [ "$H" = "14" ]; then echo "midday reel: not posted to TikTok"; exit 1; fi
       - uses: actions/checkout@v4
       - name: Newest reel
         id: reel
