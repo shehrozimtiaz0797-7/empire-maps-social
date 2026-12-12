@@ -3,7 +3,12 @@ name: TikTok via Buffer
 # Sends the newest Empire Maps reel (the one on the "reels" branch, made for Facebook/Instagram) to TikTok
 # through Buffer, 3 times a day. Works the same whether Claude or GitHub posts the FB/IG reels.
 # Never posts the same reel twice (tiktok_posted.json). Manual run: choose mode "test" for a Buffer draft only.
+# 12 Dec: GitHub never fired the crons on 11-12 Dec, so it now also runs right after each new reel (workflow_run);
+# the 13:25 MY reel is skipped to keep 3 TikTok posts a day. The crons stay as a backup.
 on:
+  workflow_run:
+    workflows: ["Make social reel (from the newest Empire Maps Short)"]
+    types: [completed]
   schedule:
     - cron: "45 19 * * *"   # 03:45 MY, after the 03:25 reel
     - cron: "45 1 * * *"    # 09:45 MY
@@ -27,7 +32,14 @@ jobs:
   tiktok:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
+      - name: Skip the midday reel (3 posts a day)
+        if: github.event_name == 'workflow_run'
+        run: |
+          H=$(TZ=Asia/Kuala_Lumpur date +%H)
+          echo "MY hour $H"
+          if [ "$H" = "13" ] || [ "$H" = "14" ]; then echo "midday reel: not posted to TikTok"; exit 1; fi
       - uses: actions/checkout@v4
       - name: Newest reel
         id: reel
