@@ -7,18 +7,19 @@ jobs:
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - name: One read-only call
+      - name: List connections
         env:
           COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
           PYTHONUNBUFFERED: "1"
         run: |
-          timeout 200 python - <<'PY' || echo "TIMEOUT/ERR $?"
-          import time, composio_mcp as c
-          t=time.time()
-          print("key set:", bool(c.KEY), "len", len(c.KEY), "prefix", c.KEY[:3])
-          try:
-              c._connect(); print("connected", round(time.time()-t,1), "session", bool(c._session["id"]))
-          except Exception as e: print("connect error", repr(e)[:300])
-          r = c.run("FACEBOOK_GET_PAGE_DETAILS", "empire-maps-fb", {"page_id": "1400973856439976", "fields": "id,name,followers_count"}, tries=1)
-          print("run", round(time.time()-t,1), str(r)[:600])
+          timeout 240 python - <<'PY' || echo "TIMEOUT/ERR $?"
+          import json, composio_mcp as c
+          c._connect()
+          m = c._rpc("tools/call", {"name": "COMPOSIO_MANAGE_CONNECTIONS", "arguments": {"toolkits": [{"name": "facebook", "action": "list"}, {"name": "instagram", "action": "list"}, {"name": "youtube", "action": "list"}]}})
+          txt = "".join(x.get("text", "") for x in m["result"]["content"])
+          d = json.loads(txt)
+          for k, v in d.get("data", {}).get("results", {}).items():
+              print(k, [(a.get("id"), a.get("alias"), a.get("status"), (a.get("user_info") or {}).get("username") or (a.get("user_info") or {}).get("name"), a.get("is_default")) for a in v.get("accounts", [])])
+          r = c.run("FACEBOOK_LIST_MANAGED_PAGES", None, {}, tries=1)
+          print("pages", [(p.get("id"), p.get("name")) for p in ((r.get("data") or {}).get("data") or [])] if r.get("successful") else r.get("error"))
           PY
