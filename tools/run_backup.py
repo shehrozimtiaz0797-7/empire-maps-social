@@ -1,0 +1,33 @@
+"""GitHub Actions backup for the Claude scheduled tasks (owner 19 Dec 2026: "agr kal ko mera computer ya claude band
+b hu jay to sab chalta rahy"). Idempotent: the ledgers (xposted.json, social.json) mean nothing is posted twice,
+so it can run every day next to the Claude tasks.
+usage: python tools/run_backup.py stats|xpost"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+G = {"run_composio_tool": run_composio_tool, "proxy_execute": proxy_execute, "__name__": "backup"}
+here = os.path.dirname(os.path.abspath(__file__))
+mode = sys.argv[1]
+if mode == "stats":
+    exec(open(os.path.join(here, "social_stats.py")).read(), G)
+    s = G["collect_social"]()
+    print({k: {kk: vv for kk, vv in v.items() if kk != "latest"} for k, v in s.items() if k in ("facebook", "instagram")})
+    for ch, o in (s.get("others") or {}).items():
+        print(ch, {p: {kk: vv for kk, vv in o[p].items() if kk != "latest"} for p in ("facebook", "instagram") if p in o})
+    if not s.get("facebook") and not s.get("instagram"):
+        sys.exit("no numbers came back - Composio key or connections?")
+    print("saved", bool(G["save_social"](s)))
+elif mode == "xpost":
+    exec(open(os.path.join(here, "xpost.py")).read(), G)
+    print("remembered", G["remember"]())
+    bad = 0
+    for ch in ("nobody", "stick"):
+        it = G["next_due"](ch)
+        if not it:
+            print(ch, "nothing due"); continue
+        print(ch, "posting", it["title"])
+        fb = G["post_fb"](it); cid = G["ig_create"](it); ig = G["ig_publish"](it, cid, 240)
+        v = G["record"](it); print(ch, "fb", v.get("fb"), "ig", v.get("ig"))
+        bad += not (v.get("fb") and v.get("ig"))
+    if bad:
+        sys.exit("a platform failed (see above)")
