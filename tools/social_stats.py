@@ -127,11 +127,11 @@ def collect_others(out):
         o = {"label": c["label"]}
         p = _inner(_rt("FACEBOOK_GET_PAGE_DETAILS", {"page_id": c["page"], "fields": "id,name,fan_count,followers_count"}, c["fb_acc"]))
         if isinstance(p, dict) and p.get("id"):
-            vids = _page_videos(c["page"], c["fb_acc"], "id,created_time,title,views,permalink_url,likes.summary(true)")
+            vids = _page_videos(c["page"], c["fb_acc"], "id,created_time,updated_time,title,views,permalink_url,likes.summary(true)")
             o["facebook"] = {"name": p.get("name"), "followers": p.get("followers_count") or 0, "likes": p.get("fan_count") or 0,
                 "url": "https://www.facebook.com/" + p["id"], "views": sum(int(v.get("views") or 0) for v in vids), "videos": len(vids),
                 "reel_likes": sum(int(((v.get("likes") or {}).get("summary") or {}).get("total_count") or 0) for v in vids),
-                "latest": [{"title": v.get("title") or "", "views": int(v.get("views") or 0), "published": (v.get("created_time") or "")[:19] + "Z",
+                "latest": [{"title": v.get("title") or "", "views": int(v.get("views") or 0), "published": (v.get("created_time") or v.get("updated_time") or "")[:19] + "Z",
                             "url": "https://www.facebook.com" + (v.get("permalink_url") or "")} for v in vids[:6]]}
         u = _inner(_rt("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username,followers_count,media_count"}, c["ig_acc"]))
         if isinstance(u, dict) and u.get("username"):
