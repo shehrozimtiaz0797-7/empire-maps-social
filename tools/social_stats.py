@@ -96,3 +96,55 @@ def collect_totals(out):
 _collect_basic = collect_social
 def collect_social():
     return collect_totals(_collect_basic())
+
+
+# ---- Nobody Leaves + Stick Happens (owner 19 Dec: "dashboard ma add kar do") ----
+OTHERS = {
+    "nobody": {"label": "Nobody Leaves", "page": "1555890704278921", "fb_acc": "nobody-stick-fb", "ig_acc": "nobody-leaves-ig"},
+    "stick": {"label": "Stick Happens", "page": "1493696643828821", "fb_acc": "nobody-stick-fb", "ig_acc": "stick-happens-ig"},
+}
+
+def _page_videos(page, acct, fields, cap=20):
+    seen, order, cur = {}, [], None
+    for _ in range(cap):
+        f = "videos.limit(100)" + (".after(%s)" % cur if cur else "") + "{" + fields + "}"
+        d = _inner(_rt("FACEBOOK_GET_PAGE_DETAILS", {"page_id": page, "fields": f}, acct))
+        v = d.get("videos") if isinstance(d, dict) else None
+        if not v: break
+        fresh = [x for x in v.get("data", []) if x.get("id") not in seen]
+        for x in fresh: seen[x["id"]] = x; order.append(x)
+        cur = ((v.get("paging") or {}).get("cursors") or {}).get("after")
+        if not fresh or not cur or not (v.get("paging") or {}).get("next"): break
+    return order
+
+def _ig_vw(m):
+    try: return int(m["insights"]["data"][0]["values"][0]["value"])
+    except Exception: return 0
+
+def collect_others(out):
+    res = {}
+    for key, c in OTHERS.items():
+        o = {"label": c["label"]}
+        p = _inner(_rt("FACEBOOK_GET_PAGE_DETAILS", {"page_id": c["page"], "fields": "id,name,fan_count,followers_count"}, c["fb_acc"]))
+        if isinstance(p, dict) and p.get("id"):
+            vids = _page_videos(c["page"], c["fb_acc"], "id,created_time,title,views,permalink_url,likes.summary(true)")
+            o["facebook"] = {"name": p.get("name"), "followers": p.get("followers_count") or 0, "likes": p.get("fan_count") or 0,
+                "url": "https://www.facebook.com/" + p["id"], "views": sum(int(v.get("views") or 0) for v in vids), "videos": len(vids),
+                "reel_likes": sum(int(((v.get("likes") or {}).get("summary") or {}).get("total_count") or 0) for v in vids),
+                "latest": [{"title": v.get("title") or "", "views": int(v.get("views") or 0), "published": (v.get("created_time") or "")[:19] + "Z",
+                            "url": "https://www.facebook.com" + (v.get("permalink_url") or "")} for v in vids[:6]]}
+        u = _inner(_rt("INSTAGRAM_GET_USER_INFO", {"ig_user_id": "me", "fields": "id,username,followers_count,media_count"}, c["ig_acc"]))
+        if isinstance(u, dict) and u.get("username"):
+            med = _all("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": "me", "limit": 100, "fields": "id,caption,timestamp,permalink,like_count,comments_count,insights.metric(views)"}, c["ig_acc"])
+            o["instagram"] = {"username": u.get("username"), "followers": u.get("followers_count") or 0, "posts": u.get("media_count") or 0,
+                "url": "https://www.instagram.com/" + u["username"], "views": sum(_ig_vw(m) for m in med),
+                "likes_total": sum(int(m.get("like_count") or 0) for m in med), "comments_total": sum(int(m.get("comments_count") or 0) for m in med),
+                "latest": [{"title": (m.get("caption") or "").split("\n")[0][:90], "views": _ig_vw(m), "likes": int(m.get("like_count") or 0),
+                            "published": (m.get("timestamp") or "")[:19] + "Z", "url": m.get("permalink") or ""} for m in med[:6]]}
+        res[key] = o
+    out["others"] = res
+    return out
+
+_collect_with_empire = collect_social
+def collect_social():
+    return collect_others(_collect_with_empire())
