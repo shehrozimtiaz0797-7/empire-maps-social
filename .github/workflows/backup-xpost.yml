@@ -1,0 +1,26 @@
+name: Backup - Nobody + Stick reels to Facebook & Instagram
+
+# Safety net for the Claude scheduled task (owner 19 Dec 2026). Runs 30 min after it; xposted.json makes sure
+# a Short is never posted twice, so when Claude already posted, this does nothing.
+# To switch the backups off: repo Variables -> BACKUP_OFF = true.
+on:
+  schedule:
+    - cron: "50 0,1,3,12,13,15,23 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: xpost
+  cancel-in-progress: false
+jobs:
+  post:
+    if: vars.BACKUP_OFF != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post what is due
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/run_backup.py xpost
