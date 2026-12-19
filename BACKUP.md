@@ -18,8 +18,14 @@ Agar Claude band ho, to backup khud kaam kar deta hai. Koi switch dabane ki zaro
 | Dashboard FB/IG numbers | Claude hourly task | `empire-maps-social/backup-stats.yml` (har 2 ghante) |
 | Malaysia Student Life | GitHub `daily.yml` | `backup.yml` (17:47 MY) |
 
-Claude ke baghair jo **nahi** chalega (in ke liye AI soch chahiye): roz ki trend research aur growth manager, Empire comments ke jawab,
-playlist sync, roz ki report. Videos aur posting phir bhi chalti rahengi.
+**Backup dimagh (Gemini)** — `empire-maps-pipeline/brain.yml`, roz 10:37 AM MY:
+- Google Trends (US, UK, India, Pakistan, Canada, Australia, Philippines) -> Gemini safe topics chunta hai -> Stick backup skits unhi par.
+- Watchdog: har channel ki uploads aur FB/IG posts check karta hai, failed runs dhoondta hai -> **GitHub issue = aapko email**.
+  Claude band ho to roz report; Claude chal raha ho to sirf masla hone par.
+- Claude band ho to: Empire comments ke jawab (Gemini, usi zabaan mein, safe) aur playlist sync.
+Claude "band" tab mana jata hai jab growth/log.json 36 ghante se update na hua ho.
+
+Ab bhi sirf Claude kar sakta hai: naye formats banana/badalna aur toota hua code khud theek karna.
 
 ## Backup ke Composio connections
 GitHub backups ek alag Composio key (`COMPOSIO_API_KEY` secret) use karte hain. Us mein: Facebook `empire-maps-fb` (teeno Pages),
