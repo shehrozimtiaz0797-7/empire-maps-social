@@ -1,0 +1,33 @@
+name: TikTok - Nobody Leaves + Stick Happens (Buffer)
+
+# Owner 19 Dec 2026: TikTok for all 3 channels, 4 a day. Runs 15 min after the Facebook/Instagram cross-poster has
+# pinned the video files (xposted.json). One Short per channel per run, only after it is public on YouTube.
+on:
+  schedule:
+    - cron: "35 0,1,3,12,13,15,23 * * *"
+  workflow_dispatch:
+    inputs:
+      mode: { description: "post or list (shows the Buffer channels)", type: choice, options: [post, list], default: post }
+permissions:
+  contents: write
+concurrency:
+  group: tiktok-x
+  cancel-in-progress: false
+jobs:
+  tiktok:
+    if: vars.TIKTOK_OFF != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Post to TikTok through Buffer
+        env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+        run: python tiktok_x.py ${{ inputs.mode || 'post' }}
+      - name: Save tiktok_x.json
+        if: always()
+        run: |
+          [ -f tiktok_x.json ] || exit 0
+          git config user.name social-bot && git config user.email social-bot@users.noreply.github.com
+          git add tiktok_x.json && git commit -qm "tiktok-x $(date -u +%F-%H%M)" || exit 0
+          git pull -q --rebase && git push -q
