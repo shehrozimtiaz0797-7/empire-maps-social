@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T10:11:57Z",
+ "updated": "2026-12-19T10:14:09Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 72,
@@ -55,18 +55,21 @@
     "published": "2026-12-17T01:27:44Z",
     "url": "https://www.facebook.com/reel/1887476505726386/"
    }
-  ]
+  ],
+  "views": 426780,
+  "videos": 600,
+  "reel_likes": 1254
  },
  "instagram": {
   "username": "empiremaps01",
   "followers": 32,
   "posts": 107,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 12988,
+  "views25": 12990,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 715,
+    "views": 716,
     "likes": 11,
     "published": "2026-12-19T01:28:37Z",
     "url": "https://www.instagram.com/reel/DhHJcfTJt2b/"
@@ -80,7 +83,7 @@
    },
    {
     "title": "6 Surprising World-Famous Brands Made in Brazil 🇧🇷",
-    "views": 287,
+    "views": 288,
     "likes": 4,
     "published": "2026-12-18T15:28:29Z",
     "url": "https://www.instagram.com/reel/DhGEw7DTLpL/"
@@ -120,6 +123,9 @@
     "published": "2026-12-17T01:29:01Z",
     "url": "https://www.instagram.com/reel/DhB_6dhyTJK/"
    }
-  ]
+  ],
+  "views": 78881,
+  "likes_total": 1017,
+  "comments_total": 30
  }
 }
