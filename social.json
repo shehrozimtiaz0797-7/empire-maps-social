@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-19T15:27:16Z",
+ "updated": "2026-12-19T15:56:47Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 73,
   "likes": 73,
   "url": "https://www.facebook.com/1400973856439976",
-  "views25": 22312,
+  "views25": 22437,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 661,
+    "views": 786,
     "published": "2026-12-19T01:27:51Z",
     "url": "https://www.facebook.com/reel/1142885195255530/"
    },
@@ -56,7 +56,7 @@
     "url": "https://www.facebook.com/reel/1887476505726386/"
    }
   ],
-  "views": 72750,
+  "views": 72875,
   "videos": 108,
   "reel_likes": 211
  },
@@ -65,25 +65,25 @@
   "followers": 32,
   "posts": 107,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 13508,
+  "views25": 13534,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 940,
+    "views": 954,
     "likes": 11,
     "published": "2026-12-19T01:28:37Z",
     "url": "https://www.instagram.com/reel/DhHJcfTJt2b/"
    },
    {
     "title": "Germany vs French Empire: Who Held More Land? ⚔️",
-    "views": 1169,
+    "views": 1173,
     "likes": 10,
     "published": "2026-12-18T19:30:40Z",
     "url": "https://www.instagram.com/reel/DhGgg3sIAP6/"
    },
    {
     "title": "6 Surprising World-Famous Brands Made in Brazil 🇧🇷",
-    "views": 563,
+    "views": 571,
     "likes": 7,
     "published": "2026-12-18T15:28:29Z",
     "url": "https://www.instagram.com/reel/DhGEw7DTLpL/"
@@ -124,7 +124,7 @@
     "url": "https://www.instagram.com/reel/DhB_6dhyTJK/"
    }
   ],
-  "views": 79400,
+  "views": 79426,
   "likes_total": 1020,
   "comments_total": 30
  },
@@ -153,13 +153,13 @@
     "followers": 1,
     "posts": 1,
     "url": "https://www.instagram.com/nobodyleaves01",
-    "views": 52,
+    "views": 60,
     "likes_total": 2,
     "comments_total": 0,
     "latest": [
      {
       "title": "POV: You work the graveyard shift in Ward B 😨 (Part 7)",
-      "views": 52,
+      "views": 60,
       "likes": 2,
       "published": "2026-12-19T13:22:01Z",
       "url": "https://www.instagram.com/reel/DhIbHhXhSgG/"
@@ -174,14 +174,14 @@
     "followers": 1,
     "likes": 1,
     "url": "https://www.facebook.com/1493696643828821",
-    "views": 661,
+    "views": 690,
     "videos": 3,
-    "reel_likes": 11,
+    "reel_likes": 12,
     "latest": [
      {
       "title": "Leaving At 5 AM To Beat Holiday Traffic 🚗😂",
-      "views": 176,
-      "published": "2026-12-19T15:23:17Z",
+      "views": 205,
+      "published": "2026-12-19T15:55:10Z",
       "url": "https://www.facebook.com/reel/1869825804139829/"
      },
      {
@@ -203,33 +203,62 @@
     "followers": 0,
     "posts": 3,
     "url": "https://www.instagram.com/stickhappens01",
-    "views": 2466,
-    "likes_total": 34,
+    "views": 2517,
+    "likes_total": 35,
     "comments_total": 0,
     "latest": [
      {
       "title": "Leaving At 5 AM To Beat Holiday Traffic 🚗😂",
-      "views": 328,
+      "views": 341,
       "likes": 3,
       "published": "2026-12-19T12:22:52Z",
       "url": "https://www.instagram.com/reel/DhIUWT2tR92/"
      },
      {
       "title": "Winter Break Day 1: Already Bored ❄️😂",
-      "views": 657,
-      "likes": 11,
+      "views": 689,
+      "likes": 12,
       "published": "2026-12-19T11:41:43Z",
       "url": "https://www.instagram.com/reel/DhIPpcsJ4oA/"
      },
      {
       "title": "I Begged My Friend For Zero Spoilers… 🍿😂",
-      "views": 1481,
+      "views": 1487,
       "likes": 20,
       "published": "2026-12-19T11:05:57Z",
       "url": "https://www.instagram.com/reel/DhILjWKh9FM/"
      }
     ]
    }
+  }
+ },
+ "tiktok": {
+  "empire": {
+   "label": "Empire Maps",
+   "username": "empiremaps01",
+   "url": "https://www.tiktok.com/@empiremaps01",
+   "posts_sent": 19,
+   "connected": false,
+   "videos": 19,
+   "latest": []
+  },
+  "nobody": {
+   "label": "Nobody Leaves",
+   "username": "nobodyleaves01",
+   "url": "https://www.tiktok.com/@nobodyleaves01",
+   "posts_sent": 1,
+   "connected": false,
+   "videos": 1,
+   "latest": []
+  },
+  "stick": {
+   "label": "Stick Happens",
+   "username": "stickhappens01",
+   "url": "https://www.tiktok.com/@stickhappens01",
+   "posts_sent": 1,
+   "connected": false,
+   "videos": 1,
+   "latest": []
   }
  }
 }
