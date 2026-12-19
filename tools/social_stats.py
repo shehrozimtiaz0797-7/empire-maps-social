@@ -46,7 +46,7 @@ def save_social(out):
 
 
 def _all(slug, args, acct, cap=6):
-    items, after = [], None
+    items, after, seen_ids = [], None, set()
     for _ in range(cap):
         a = dict(args)
         if after: a["after"] = after
@@ -55,13 +55,30 @@ def _all(slug, args, acct, cap=6):
         d = (r or {}).get("data", r) or {}
         lst = d.get("data") if isinstance(d, dict) else None
         if isinstance(lst, dict): lst = lst.get("data")
-        items += lst or []
+        fresh = [x for x in (lst or []) if x.get("id") not in seen_ids]
+        if not fresh: break  # the API ignored the cursor and sent the same page again
+        for x in fresh: seen_ids.add(x.get("id"))
+        items += fresh
         after = (((d.get("paging") or {}).get("cursors") or {}).get("after")) if isinstance(d, dict) else None
         if not after or not ((d.get("paging") or {}).get("next")): break
     return items
 
+def _fb_videos(cap=20):
+    # FACEBOOK_GET_PAGE_VIDEOS ignores "after", so page through the page's videos edge by field expansion.
+    seen, cur = {}, None
+    for _ in range(cap):
+        f = "videos.limit(100)" + (".after(%s)" % cur if cur else "") + "{id,views,likes.summary(true)}"
+        r = _rt("FACEBOOK_GET_PAGE_DETAILS", {"page_id": "1400973856439976", "fields": f}, "empire-maps-fb")
+        v = (_inner(r) or {}).get("videos") if isinstance(_inner(r), dict) else None
+        if not v: break
+        fresh = [x for x in v.get("data", []) if x.get("id") not in seen]
+        for x in fresh: seen[x["id"]] = x
+        cur = ((v.get("paging") or {}).get("cursors") or {}).get("after")
+        if not fresh or not cur or not (v.get("paging") or {}).get("next"): break
+    return list(seen.values())
+
 def collect_totals(out):
-    fb = _all("FACEBOOK_GET_PAGE_VIDEOS", {"page_id": "1400973856439976", "limit": 100, "fields": "id,views,likes.summary(true)"}, "empire-maps-fb")
+    fb = _fb_videos()
     if "facebook" in out:
         out["facebook"]["views"] = sum(int(v.get("views") or 0) for v in fb)
         out["facebook"]["videos"] = len(fb)
