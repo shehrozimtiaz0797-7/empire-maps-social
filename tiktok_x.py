@@ -81,6 +81,8 @@ def main():
         for k, v in xp.items():
             if v["ch"] != ch or k in led or not v.get("url"):
                 continue
+            if not v.get("publishAt"):
+                continue
             pa = dt.datetime.fromisoformat(v["publishAt"].replace("Z", "+00:00"))
             if pa > NOW or (NOW - pa).total_seconds() > 48 * 3600:
                 continue
