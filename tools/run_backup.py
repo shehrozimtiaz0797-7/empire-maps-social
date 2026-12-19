@@ -23,6 +23,9 @@ if mode == "stats":
             n = s.setdefault("others", {}).setdefault(ch, {"label": o.get("label", ch)})
             for p in ("facebook", "instagram"):
                 if not n.get(p) and o.get(p): n[p] = o[p]
+        for ch, o in (old.get("tiktok") or {}).items():
+            n = (s.get("tiktok") or {}).get(ch)
+            if o.get("connected") and n is not None and not n.get("connected"): s["tiktok"][ch] = o
     except Exception as x:
         print("merge note:", x)
     print({k: {kk: vv for kk, vv in v.items() if kk != "latest"} for k, v in s.items() if k in ("facebook", "instagram")})
