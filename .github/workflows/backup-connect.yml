@@ -1,0 +1,27 @@
+name: Backup - Composio connections (GitHub mode)
+# Manages the connections of the COMPOSIO_API_KEY space that the backup workflows use (19 Dec 2026).
+# ops: JSON list for COMPOSIO_MANAGE_CONNECTIONS, e.g. [{"name":"instagram","action":"add","alias":"x"}]
+on:
+  workflow_dispatch:
+    inputs:
+      ops: { description: "JSON list of toolkit operations", default: "[]" }
+permissions: { contents: read }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          OPS: ${{ inputs.ops }}
+        run: |
+          python - <<'PY'
+          import json, os, composio_mcp as c
+          c._connect()
+          m = c._rpc("tools/call", {"name": "COMPOSIO_MANAGE_CONNECTIONS", "arguments": {"toolkits": json.loads(os.environ["OPS"])}})
+          d = json.loads("".join(x.get("text", "") for x in m["result"]["content"]))
+          for k, v in d.get("data", {}).get("results", {}).items():
+              print(k, v.get("status"), v.get("redirect_url") or "", v.get("instruction", "")[:80] if not v.get("redirect_url") else "")
+              for a in v.get("accounts", []): print("   ", a.get("id"), a.get("alias"), a.get("status"), a.get("is_default"))
+          PY
