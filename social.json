@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-19T10:29:02Z",
+ "updated": "2026-12-19T11:07:49Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 72,
   "likes": 72,
   "url": "https://www.facebook.com/1400973856439976",
-  "views25": 21920,
+  "views25": 21926,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 284,
+    "views": 290,
     "published": "2026-12-19T01:27:51Z",
     "url": "https://www.facebook.com/reel/1142885195255530/"
    },
@@ -56,7 +56,7 @@
     "url": "https://www.facebook.com/reel/1887476505726386/"
    }
   ],
-  "views": 72356,
+  "views": 72362,
   "videos": 108,
   "reel_likes": 210
  },
@@ -65,25 +65,25 @@
   "followers": 32,
   "posts": 107,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 13011,
+  "views25": 13086,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 729,
+    "views": 775,
     "likes": 11,
     "published": "2026-12-19T01:28:37Z",
     "url": "https://www.instagram.com/reel/DhHJcfTJt2b/"
    },
    {
     "title": "Germany vs French Empire: Who Held More Land? ⚔️",
-    "views": 1155,
+    "views": 1157,
     "likes": 10,
     "published": "2026-12-18T19:30:40Z",
     "url": "https://www.instagram.com/reel/DhGgg3sIAP6/"
    },
    {
     "title": "6 Surprising World-Famous Brands Made in Brazil 🇧🇷",
-    "views": 295,
+    "views": 322,
     "likes": 4,
     "published": "2026-12-18T15:28:29Z",
     "url": "https://www.instagram.com/reel/DhGEw7DTLpL/"
@@ -124,8 +124,71 @@
     "url": "https://www.instagram.com/reel/DhB_6dhyTJK/"
    }
   ],
-  "views": 78902,
+  "views": 78977,
   "likes_total": 1017,
   "comments_total": 30
+ },
+ "others": {
+  "nobody": {
+   "label": "Nobody Leaves",
+   "facebook": {
+    "name": "Nobody Leaves",
+    "followers": 0,
+    "likes": 0,
+    "url": "https://www.facebook.com/1555890704278921",
+    "views": 0,
+    "videos": 0,
+    "reel_likes": 0,
+    "latest": []
+   },
+   "instagram": {
+    "username": "nobodyleaves01",
+    "followers": 0,
+    "posts": 0,
+    "url": "https://www.instagram.com/nobodyleaves01",
+    "views": 0,
+    "likes_total": 0,
+    "comments_total": 0,
+    "latest": []
+   }
+  },
+  "stick": {
+   "label": "Stick Happens",
+   "facebook": {
+    "name": "Stick Happens",
+    "followers": 0,
+    "likes": 0,
+    "url": "https://www.facebook.com/1493696643828821",
+    "views": 0,
+    "videos": 1,
+    "reel_likes": 0,
+    "latest": [
+     {
+      "title": "I Begged My Friend For Zero Spoilers… 🍿😂",
+      "views": 0,
+      "published": "Z",
+      "url": "https://www.facebook.com/reel/2185274965712192/"
+     }
+    ]
+   },
+   "instagram": {
+    "username": "stickhappens01",
+    "followers": 0,
+    "posts": 1,
+    "url": "https://www.instagram.com/stickhappens01",
+    "views": 0,
+    "likes_total": 0,
+    "comments_total": 0,
+    "latest": [
+     {
+      "title": "I Begged My Friend For Zero Spoilers… 🍿😂",
+      "views": 0,
+      "likes": 0,
+      "published": "2026-12-19T11:05:57Z",
+      "url": "https://www.instagram.com/reel/DhILjWKh9FM/"
+     }
+    ]
+   }
+  }
  }
 }
