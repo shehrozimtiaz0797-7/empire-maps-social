@@ -4,8 +4,9 @@ so it can run every day next to the Claude tasks.
 usage: python tools/run_backup.py stats|xpost"""
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import gh_shim as S  # noqa: E402
 
-G = {"run_composio_tool": run_composio_tool, "proxy_execute": proxy_execute, "__name__": "backup"}
+G = {"run_composio_tool": S.run_composio_tool, "proxy_execute": S.proxy_execute, "__name__": "backup"}
 here = os.path.dirname(os.path.abspath(__file__))
 mode = sys.argv[1]
 if mode == "stats":
