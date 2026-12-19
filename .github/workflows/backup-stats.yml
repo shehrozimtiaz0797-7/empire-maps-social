@@ -1,0 +1,26 @@
+name: Backup - dashboard Facebook & Instagram numbers
+
+# Safety net for the hourly Claude task that fills social.json for the live dashboard (owner 19 Dec 2026).
+# Read-only on Facebook / Instagram.
+# To switch the backups off: repo Variables -> BACKUP_OFF = true.
+on:
+  schedule:
+    - cron: "45 */2 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: social-stats
+  cancel-in-progress: false
+jobs:
+  stats:
+    if: vars.BACKUP_OFF != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh social.json
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python tools/run_backup.py stats
