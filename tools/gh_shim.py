@@ -29,7 +29,12 @@ def proxy_execute(method, endpoint, app="github", query_params=None, body=None, 
         return None, f"{e.code} {e.read().decode()[:300]}"
 
 
+# The GitHub-mode Composio space has ONE Facebook connection (it sees all 3 Pages), named empire-maps-fb.
+ALIAS = {"nobody-stick-fb": "empire-maps-fb"}
+
+
 def run_composio_tool(slug, args, account=None):
+    account = ALIAS.get(account, account)
     r = _run(slug, account, args)
     if not r.get("successful") and account in IDS and "account" in str(r.get("error", "")).lower():
         r = _run(slug, IDS[account], args)
