@@ -43,3 +43,39 @@ def save_social(out):
         ref, e2 = proxy_execute("GET", R + "/git/ref/heads/main", "github")
         proxy_execute("POST", R + "/git/refs", "github", body={"ref": "refs/heads/stats", "sha": ref["object"]["sha"]})
     r, e = proxy_execute("PUT", R + "/contents/social.json", "github", body=req); return e
+
+
+def _all(slug, args, acct, cap=6):
+    items, after = [], None
+    for _ in range(cap):
+        a = dict(args)
+        if after: a["after"] = after
+        r, e = run_composio_tool(slug, a, account=acct)
+        if e: break
+        d = (r or {}).get("data", r) or {}
+        lst = d.get("data") if isinstance(d, dict) else None
+        if isinstance(lst, dict): lst = lst.get("data")
+        items += lst or []
+        after = (((d.get("paging") or {}).get("cursors") or {}).get("after")) if isinstance(d, dict) else None
+        if not after or not ((d.get("paging") or {}).get("next")): break
+    return items
+
+def collect_totals(out):
+    fb = _all("FACEBOOK_GET_PAGE_VIDEOS", {"page_id": "1400973856439976", "limit": 100, "fields": "id,views,likes.summary(true)"}, "empire-maps-fb")
+    if "facebook" in out:
+        out["facebook"]["views"] = sum(int(v.get("views") or 0) for v in fb)
+        out["facebook"]["videos"] = len(fb)
+        out["facebook"]["reel_likes"] = sum(int(((v.get("likes") or {}).get("summary") or {}).get("total_count") or 0) for v in fb)
+    ig = _all("INSTAGRAM_GET_IG_USER_MEDIA", {"ig_user_id": "me", "limit": 100, "fields": "id,like_count,comments_count,insights.metric(views)"}, "empire-maps-ig")
+    def vw(m):
+        try: return int(m["insights"]["data"][0]["values"][0]["value"])
+        except Exception: return 0
+    if "instagram" in out:
+        out["instagram"]["views"] = sum(vw(m) for m in ig)
+        out["instagram"]["likes_total"] = sum(int(m.get("like_count") or 0) for m in ig)
+        out["instagram"]["comments_total"] = sum(int(m.get("comments_count") or 0) for m in ig)
+    return out
+
+_collect_basic = collect_social
+def collect_social():
+    return collect_totals(_collect_basic())
