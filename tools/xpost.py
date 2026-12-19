@@ -92,7 +92,7 @@ def _stick_new(items):
         p = h["id"] + ".mp4"
         if p not in tree:
             continue
-        out.append((k, {"ch": "stick", "videoId": h["videoId"], "title": h["title"], "publishAt": h["publishAt"],
+        out.append((k, {"ch": "stick", "videoId": h["videoId"], "title": h["title"], "publishAt": h.get("publishAt") or h.get("uploaded"),
                         "url": _raw("stick-happens", sha, p)}))
     return out
 
@@ -123,7 +123,7 @@ def _nobody_new(items):
         mp4 = prev.get(_base(h["title"])[:40])
         if not mp4 or mp4 not in tree:
             continue
-        out.append((k, {"ch": "nobody", "videoId": vid, "title": h["title"], "publishAt": h["publishAt"],
+        out.append((k, {"ch": "nobody", "videoId": vid, "title": h["title"], "publishAt": h.get("publishAt") or h.get("uploaded"),
                         "url": _raw("khufia-ghar", sha, mp4)}))
     return out
 
@@ -159,6 +159,8 @@ def next_due(ch=None):
         if v.get("fb") and v.get("ig"):
             continue
         if v.get("fails", 0) >= 3:
+            continue
+        if not v.get("publishAt"):
             continue
         pa = dt.datetime.fromisoformat(v["publishAt"].replace("Z", "+00:00"))
         if pa > now or (now - pa).total_seconds() > MAX_AGE_H * 3600:
