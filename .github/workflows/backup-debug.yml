@@ -1,0 +1,24 @@
+name: Backup - debug composio
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: One read-only call
+        env:
+          COMPOSIO_API_KEY: ${{ secrets.COMPOSIO_API_KEY }}
+          PYTHONUNBUFFERED: "1"
+        run: |
+          timeout 200 python - <<'PY' || echo "TIMEOUT/ERR $?"
+          import time, composio_mcp as c
+          t=time.time()
+          print("key set:", bool(c.KEY), "len", len(c.KEY), "prefix", c.KEY[:3])
+          try:
+              c._connect(); print("connected", round(time.time()-t,1), "session", bool(c._session["id"]))
+          except Exception as e: print("connect error", repr(e)[:300])
+          r = c.run("FACEBOOK_GET_PAGE_DETAILS", "empire-maps-fb", {"page_id": "1400973856439976", "fields": "id,name,followers_count"}, tries=1)
+          print("run", round(time.time()-t,1), str(r)[:600])
+          PY
