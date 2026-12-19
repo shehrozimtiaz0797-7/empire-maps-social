@@ -7,12 +7,37 @@ SRC = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipelin
 HANDLE = "@empiremaps1857"
 os.makedirs("out", exist_ok=True)
 os.makedirs("tmp", exist_ok=True)
-for f in ("final.mp4", "script.json", "pipeline.log"):
+for f in ("final.mp4", "pipeline.log"):
     urllib.request.urlretrieve(SRC + f, "tmp/" + f)
-script = json.load(open("tmp/script.json"))
+# script.json is not always on the qa branch (e.g. 'preview' pushes); the title then comes from YouTube oEmbed.
+try:
+    urllib.request.urlretrieve(SRC + "script.json", "tmp/script.json")
+    script = json.load(open("tmp/script.json"))
+except Exception as e:
+    print("script.json not available:", e)
+    script = {}
 log = open("tmp/pipeline.log", encoding="utf-8", errors="ignore").read()
 m = re.findall(r"https://youtube\.com/shorts/[A-Za-z0-9_-]+", log)
 yt = m[-1] if m else "https://youtube.com/" + HANDLE
+
+# Do not make a reel for a Short that is still private (scheduled): the YouTube link would not work yet.
+import datetime, sys
+sched = re.findall(r"private, goes public (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", log)
+if m and sched and log.rfind(sched[-1]) > log.rfind(m[-1]) - 1:
+    when = datetime.datetime.fromisoformat(sched[-1]).replace(tzinfo=datetime.timezone.utc)
+    if when > datetime.datetime.now(datetime.timezone.utc):
+        print(f"Newest Short {yt} is private until {sched[-1]}Z; no reel this run.")
+        sys.exit(0)
+if not script.get("title") and m:
+    try:
+        vid = m[-1].rsplit("/", 1)[-1]
+        with urllib.request.urlopen("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + vid, timeout=20) as r:
+            script["title"] = json.load(r).get("title", "")
+    except Exception as e:
+        print("oEmbed title lookup failed:", e)
+if not script.get("title"):
+    print("No title for the newest Short; no reel this run.")
+    sys.exit(0)
 
 probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries", "stream=width,height", "-of", "csv=p=0", "tmp/final.mp4"], capture_output=True, text=True).stdout.strip().split(",")
 W, H = int(probe[0]), int(probe[1])

@@ -21,6 +21,7 @@ jobs:
         run: python make_reel.py
       - name: Put the reel on the 'reels' branch
         run: |
+          [ -f out/meta.json ] || { echo "No new reel this run; 'reels' branch left as it is."; exit 0; }
           cd out
           git init -q -b reels
           git add .
