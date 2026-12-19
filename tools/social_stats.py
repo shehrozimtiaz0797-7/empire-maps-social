@@ -148,3 +148,66 @@ def collect_others(out):
 _collect_with_empire = collect_social
 def collect_social():
     return collect_others(_collect_with_empire())
+
+
+# ---- TikTok for all 3 channels (owner 19 Dec: "live dasboard b update kar do") ----
+TIKTOK = {"empire": ("Empire Maps", "empire-maps-tt", "empiremaps01"), "nobody": ("Nobody Leaves", "nobody-leaves-tt", "nobodyleaves01"),
+          "stick": ("Stick Happens", "stick-happens-tt", "stickhappens01")}
+
+def _tt_posts():
+    """How many Shorts each channel sent to TikTok (from the Buffer ledgers), used when stats cannot be read."""
+    R = "/repos/shehrozimtiaz0797-7/empire-maps-social"
+    n = {"empire": 0, "nobody": 0, "stick": 0}
+    for path, fn in (("tiktok_posted.json", lambda d: {"empire": len(d)}), ("tiktok_x.json", lambda d: {c: sum(1 for k in d if k.startswith(c + ":")) for c in ("nobody", "stick")})):
+        r, e = proxy_execute("GET", R + "/contents/" + path, "github", query_params={"ref": "main"})
+        if not e and isinstance(r, dict) and r.get("content"):
+            try: n.update(fn(json.loads(base64.b64decode(r["content"]).decode())))
+            except Exception: pass
+    return n
+
+def _tt_list(d):
+    if isinstance(d, dict):
+        for k in ("videos",):
+            if isinstance(d.get(k), list): return d[k], d.get("cursor"), d.get("has_more")
+        for v in d.values():
+            if isinstance(v, (dict,)):
+                x = _tt_list(v)
+                if x[0] is not None: return x
+    return None, None, None
+
+def collect_tiktok(out):
+    posts = _tt_posts(); res = {}
+    for ch, (label, acc, user) in TIKTOK.items():
+        o = {"label": label, "username": user, "url": "https://www.tiktok.com/@" + user, "posts_sent": posts.get(ch, 0)}
+        st, e = run_composio_tool("TIKTOK_GET_USER_STATS", {"fields": ["follower_count", "likes_count", "video_count"]}, account=acc)
+        if not e and st:
+            d = st.get("data", st)
+            def f(k):
+                x = d
+                for _ in range(4):
+                    if isinstance(x, dict) and k in x: return x[k]
+                    x = x.get("data", x.get("user")) if isinstance(x, dict) else None
+                return None
+            o.update({"followers": f("follower_count") or 0, "likes_total": f("likes_count") or 0, "videos": f("video_count") or 0, "connected": True})
+            vids, cur = [], None
+            for _ in range(6):
+                a = {"max_count": 20}
+                if cur: a["cursor"] = cur
+                r, e2 = run_composio_tool("TIKTOK_LIST_VIDEOS", a, account=acc)
+                if e2 or not r: break
+                lst, cur, more = _tt_list(r.get("data", r))
+                vids += lst or []
+                if not more or not cur: break
+            o["views"] = sum(int(v.get("view_count") or 0) for v in vids)
+            o["latest"] = [{"title": (v.get("title") or v.get("video_description") or "")[:90], "views": int(v.get("view_count") or 0),
+                            "published": dt.datetime.fromtimestamp(int(v.get("create_time") or 0), dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") if v.get("create_time") else "",
+                            "url": v.get("share_url") or o["url"]} for v in vids[:6]]
+        else:
+            o.update({"connected": False, "videos": posts.get(ch, 0), "latest": []})
+        res[ch] = o
+    out["tiktok"] = res
+    return out
+
+_collect_with_others = collect_social
+def collect_social():
+    return collect_tiktok(_collect_with_others())
