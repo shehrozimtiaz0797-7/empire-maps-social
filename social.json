@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-19T15:59:10Z",
+ "updated": "2026-12-19T16:01:27Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 73,
   "likes": 73,
   "url": "https://www.facebook.com/1400973856439976",
-  "views25": 22441,
+  "views25": 22452,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 790,
+    "views": 801,
     "published": "2026-12-19T01:27:51Z",
     "url": "https://www.facebook.com/reel/1142885195255530/"
    },
@@ -56,7 +56,7 @@
     "url": "https://www.facebook.com/reel/1887476505726386/"
    }
   ],
-  "views": 72879,
+  "views": 72890,
   "videos": 108,
   "reel_likes": 211
  },
@@ -65,11 +65,11 @@
   "followers": 32,
   "posts": 107,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 13536,
+  "views25": 13542,
   "latest": [
    {
     "title": "Countries and Their Biggest Empire: Peak Borders 🗺️ (Part 11)",
-    "views": 955,
+    "views": 959,
     "likes": 11,
     "published": "2026-12-19T01:28:37Z",
     "url": "https://www.instagram.com/reel/DhHJcfTJt2b/"
@@ -83,7 +83,7 @@
    },
    {
     "title": "6 Surprising World-Famous Brands Made in Brazil 🇧🇷",
-    "views": 571,
+    "views": 573,
     "likes": 7,
     "published": "2026-12-18T15:28:29Z",
     "url": "https://www.instagram.com/reel/DhGEw7DTLpL/"
@@ -124,7 +124,7 @@
     "url": "https://www.instagram.com/reel/DhB_6dhyTJK/"
    }
   ],
-  "views": 79428,
+  "views": 79434,
   "likes_total": 1020,
   "comments_total": 30
  },
@@ -174,13 +174,13 @@
     "followers": 1,
     "likes": 1,
     "url": "https://www.facebook.com/1493696643828821",
-    "views": 692,
+    "views": 693,
     "videos": 3,
     "reel_likes": 12,
     "latest": [
      {
       "title": "Leaving At 5 AM To Beat Holiday Traffic 🚗😂",
-      "views": 207,
+      "views": 208,
       "published": "2026-12-19T15:55:10Z",
       "url": "https://www.facebook.com/reel/1869825804139829/"
      },
@@ -203,20 +203,20 @@
     "followers": 0,
     "posts": 3,
     "url": "https://www.instagram.com/stickhappens01",
-    "views": 2519,
+    "views": 2522,
     "likes_total": 35,
     "comments_total": 0,
     "latest": [
      {
       "title": "Leaving At 5 AM To Beat Holiday Traffic 🚗😂",
-      "views": 341,
+      "views": 342,
       "likes": 3,
       "published": "2026-12-19T12:22:52Z",
       "url": "https://www.instagram.com/reel/DhIUWT2tR92/"
      },
      {
       "title": "Winter Break Day 1: Already Bored ❄️😂",
-      "views": 690,
+      "views": 692,
       "likes": 12,
       "published": "2026-12-19T11:41:43Z",
       "url": "https://www.instagram.com/reel/DhIPpcsJ4oA/"
@@ -287,18 +287,38 @@
    "username": "nobodyleaves01",
    "url": "https://www.tiktok.com/@nobodyleaves01",
    "posts_sent": 1,
-   "connected": false,
+   "followers": 0,
+   "likes_total": 0,
    "videos": 1,
-   "latest": []
+   "connected": true,
+   "views": 0,
+   "latest": [
+    {
+     "title": "POV: You work the graveyard shift in Ward B 😨 (Part 7) Full channel on YouTube ▶ search \"N",
+     "views": 0,
+     "published": "2026-12-19T15:54:19Z",
+     "url": "https://www.tiktok.com/@nobodyleaves01/video/7721044038106844436?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
+    }
+   ]
   },
   "stick": {
    "label": "Stick Happens",
    "username": "stickhappens01",
    "url": "https://www.tiktok.com/@stickhappens01",
    "posts_sent": 1,
-   "connected": false,
+   "followers": 0,
+   "likes_total": 0,
    "videos": 1,
-   "latest": []
+   "connected": true,
+   "views": 0,
+   "latest": [
+    {
+     "title": "I Begged My Friend For Zero Spoilers… 🍿😂 Full channel on YouTube ▶ search \"Stick Happens\" ",
+     "views": 0,
+     "published": "2026-12-19T15:54:29Z",
+     "url": "https://www.tiktok.com/@stickhappens01/video/7721044087733832978?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
+    }
+   ]
   }
  }
 }
