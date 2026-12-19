@@ -46,9 +46,10 @@ def tiktok_channel():
     for o in orgs:
         chans = gql("query { channels(input: { organizationId: %s }) { id name service } }" % s(o["id"]))["channels"]
         for c in chans:
-            if str(c.get("service", "")).lower() == "tiktok":
+            # 19 Dec: Buffer now has 3 TikTok channels (Empire, Nobody, Stick): match Empire by name, never "the first one"
+            if str(c.get("service", "")).lower() == "tiktok" and "empire" in str(c.get("name", "")).lower().replace(" ", ""):
                 return c
-    sys.exit("No TikTok channel found in Buffer. Connect the TikTok account in Buffer first.")
+    sys.exit("No Empire Maps TikTok channel found in Buffer (name must contain 'empire').")
 
 
 def caption(meta):
