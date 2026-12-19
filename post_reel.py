@@ -28,8 +28,8 @@ IG_USER_ID = "30461097920156749"      # Instagram @empiremaps01 (Business)
 
 KEY = os.environ.get("COMPOSIO_API_KEY", "").strip()
 # Optional: which Composio connection to use (default: the only Facebook / Instagram connection under the key)
-FB_ACC = os.environ.get("COMPOSIO_FB_ACCOUNT", "").strip() 
-IG_ACC = os.environ.get("COMPOSIO_IG_ACCOUNT", "").strip() 
+FB_ACC = os.environ.get("COMPOSIO_FB_ACCOUNT", "").strip() or "empire-maps-fb"  # explicit: there are 3 pages now
+IG_ACC = os.environ.get("COMPOSIO_IG_ACCOUNT", "").strip() or "empire-maps-ig"  # explicit: there are 3 Instagram accounts now
 USER = os.environ.get("COMPOSIO_USER_ID", "").strip()
 MODE = os.environ.get("MODE", "post").strip() or "post"
 REEL_URL = os.environ["REEL_URL"]
