@@ -13,8 +13,8 @@ API = "https://api.buffer.com"
 KEY = os.environ.get("BUFFER_API_KEY", "").strip()
 LEDGER = "tiktok_x.json"
 MATCH = {"nobody": ["nobody"], "stick": ["stick"]}
-TAGS = {"nobody": "#horror #scary #horrorstories #creepy #stickman #fyp",
-        "stick": "#stickman #comedy #funny #relatable #animation #fyp"}
+TAGS = {"nobody": "#horror #scarystories #horrortok #creepy #pov #animation #fyp #foryou",
+        "stick": "#stickman #comedy #funny #relatable #animation #comedytok #fyp #foryou"}
 NOW = dt.datetime.now(dt.timezone.utc)
 
 
@@ -91,7 +91,8 @@ def main():
             if not public(v["videoId"]):
                 continue
             title = re.sub(r"\s*#shorts\s*$", "", v["title"], flags=re.I).strip()
-            text = f"{title}\n\nFull channel on YouTube ▶ search \"{'Nobody Leaves' if ch == 'nobody' else 'Stick Happens'}\"\n\n{TAGS[ch]}"
+            # 20 Dec: no YouTube mention on TikTok (TikTok shows posts that send people off-platform to fewer viewers)
+            text = f"{title}\n\n{TAGS[ch]}"
             q = """mutation { createPost(input: { text: %s, channelId: %s, schedulingType: automatic, mode: shareNow,
               assets: [ { video: { url: %s } } ] }) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }""" % (
                 s(text), s(tt["id"]), s(v["url"]))
