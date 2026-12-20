@@ -1,17 +1,18 @@
 name: Post reels to Facebook & Instagram (GitHub mode)
 
 # Backup of the Claude scheduled task "Empire Maps -> Facebook & Instagram reels" (11 Dec 2026).
-# 19 Dec 2026: always on as a safety net, 30 min after the Claude task; posted.json stops double posts.
+# 19 Dec 2026: always on as a safety net; posted.json stops double posts.
+# 20 Dec: moved to 90 min after the Claude task (a GitHub run fired early and posted one reel twice).
 # (Old note:) The schedule only does something when the repo VARIABLE RUN_ON_GITHUB is "true"
 # (Settings -> Secrets and variables -> Actions -> Variables). While Claude posts the reels, leave it unset,
 # otherwise reels would be posted twice. A manual run (Actions tab -> Run workflow) always works;
 # choose mode "test" to try it without publishing anything.
 on:
   schedule:
-    - cron: "55 19 * * *"   # 03:55 MY
-    - cron: "55 1 * * *"    # 09:55 MY
-    - cron: "55 5 * * *"    # 13:55 MY
-    - cron: "55 15 * * *"   # 23:55 MY
+    - cron: "55 20 * * *"   # 04:55 MY
+    - cron: "55 2 * * *"    # 10:55 MY
+    - cron: "55 6 * * *"    # 14:55 MY
+    - cron: "55 16 * * *"   # 00:55 MY
   workflow_dispatch:
     inputs:
       mode:
