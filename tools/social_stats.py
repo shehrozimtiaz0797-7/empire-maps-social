@@ -211,3 +211,22 @@ def collect_tiktok(out):
 _collect_with_others = collect_social
 def collect_social():
     return collect_tiktok(_collect_with_others())
+
+
+# ---- Blocky Nightmares (owner 22 Dec: "live dasboard b update kar do") ----
+OTHERS["blocky"] = {"label": "Blocky Nightmares", "page": "1446349291903514", "fb_acc": "blocky-fb", "ig_acc": "blocky-ig"}
+
+def _blocky_tiktok(out):
+    # Blocky's TikTok goes through Buffer (no Composio TikTok connection): show how many videos were sent.
+    n = 0
+    r, e = proxy_execute("GET", "/repos/shehrozimtiaz0797-7/blocky-nightmares/contents/history.json", "github", query_params={"ref": "main"})
+    if not e and isinstance(r, dict) and r.get("content"):
+        try: n = sum(1 for h in json.loads(base64.b64decode(r["content"]).decode()) if h.get("videoId"))
+        except Exception: pass
+    out.setdefault("tiktok", {})["blocky"] = {"label": "Blocky Nightmares", "username": "blockynightmares2",
+        "url": "https://www.tiktok.com/@blockynightmares2", "posts_sent": n, "connected": False, "videos": n, "latest": []}
+    return out
+
+_collect_with_tiktok = collect_social
+def collect_social():
+    return _blocky_tiktok(_collect_with_tiktok())
