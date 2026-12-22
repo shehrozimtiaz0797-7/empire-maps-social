@@ -232,8 +232,8 @@ def collect_social():
     return _blocky_tiktok(_collect_with_tiktok())
 
 # ---- Would You Survive? (owner 23 Dec: "iska alag sy dashbaord bana kar do and isko mere dashboard b ma add kar do") ----
-# Facebook Page id is filled in once the owner links the Page to the wys-fb connection; until then only Instagram shows.
-OTHERS["wys"] = {"label": "Would You Survive?", "page": "", "fb_acc": "wys-fb", "ig_acc": "wys-ig"}
+# Facebook Page "Would You Survive?" linked 23 Dec through the wys-page connection.
+OTHERS["wys"] = {"label": "Would You Survive?", "page": "1540435052486811", "fb_acc": "wys-page", "ig_acc": "wys-ig"}
 
 def _wys_tiktok(out):
     # TikTok goes through the owner's separate Buffer account: count the videos sent (history-wys.json).
