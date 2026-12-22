@@ -125,7 +125,7 @@ def collect_others(out):
     res = {}
     for key, c in OTHERS.items():
         o = {"label": c["label"]}
-        p = _inner(_rt("FACEBOOK_GET_PAGE_DETAILS", {"page_id": c["page"], "fields": "id,name,fan_count,followers_count"}, c["fb_acc"]))
+        p = _inner(_rt("FACEBOOK_GET_PAGE_DETAILS", {"page_id": c["page"], "fields": "id,name,fan_count,followers_count"}, c["fb_acc"])) if c.get("page") else {}
         if isinstance(p, dict) and p.get("id"):
             vids = _page_videos(c["page"], c["fb_acc"], "id,created_time,updated_time,title,views,permalink_url,likes.summary(true)")
             o["facebook"] = {"name": p.get("name"), "followers": p.get("followers_count") or 0, "likes": p.get("fan_count") or 0,
@@ -230,3 +230,22 @@ def _blocky_tiktok(out):
 _collect_with_tiktok = collect_social
 def collect_social():
     return _blocky_tiktok(_collect_with_tiktok())
+
+# ---- Would You Survive? (owner 23 Dec: "iska alag sy dashbaord bana kar do and isko mere dashboard b ma add kar do") ----
+# Facebook Page id is filled in once the owner links the Page to the wys-fb connection; until then only Instagram shows.
+OTHERS["wys"] = {"label": "Would You Survive?", "page": "", "fb_acc": "wys-fb", "ig_acc": "wys-ig"}
+
+def _wys_tiktok(out):
+    # TikTok goes through the owner's separate Buffer account: count the videos sent (history-wys.json).
+    n = 0
+    r, e = proxy_execute("GET", "/repos/shehrozimtiaz0797-7/blocky-nightmares/contents/history-wys.json", "github", query_params={"ref": "main"})
+    if not e and isinstance(r, dict) and r.get("content"):
+        try: n = sum(1 for h in json.loads(base64.b64decode(r["content"]).decode()) if h.get("videoId"))
+        except Exception: pass
+    out.setdefault("tiktok", {})["wys"] = {"label": "Would You Survive?", "username": "", "url": "https://www.tiktok.com",
+        "posts_sent": n, "connected": False, "videos": n, "latest": []}
+    return out
+
+_collect_with_blocky = collect_social
+def collect_social():
+    return _wys_tiktok(_collect_with_blocky())
