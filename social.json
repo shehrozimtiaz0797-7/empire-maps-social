@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23T09:15:49Z",
+ "updated": "2026-12-23T09:23:19Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 76,
@@ -65,11 +65,11 @@
   "followers": 36,
   "posts": 120,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 15827,
+  "views25": 15834,
   "latest": [
    {
     "title": "Egypt, Thailand, Cambodia & Peru: Peak Empires 🗺️ (Part 15)",
-    "views": 245,
+    "views": 248,
     "likes": 0,
     "published": "2026-12-23T01:28:55Z",
     "url": "https://www.instagram.com/reel/DhRcslLB6Ek/"
@@ -83,7 +83,7 @@
    },
    {
     "title": "Is Brazil Bigger Than the Mainland USA? 🌍 (True Size Part 4) #shorts",
-    "views": 571,
+    "views": 575,
     "likes": 5,
     "published": "2026-12-22T14:54:05Z",
     "url": "https://www.instagram.com/reel/DhQUCZAs1rx/"
@@ -124,7 +124,7 @@
     "url": "https://www.instagram.com/reel/DhLpwMUhlp-/"
    }
   ],
-  "views": 189894,
+  "views": 189903,
   "likes_total": 1138,
   "comments_total": 31
  },
@@ -342,13 +342,13 @@
     "followers": 0,
     "likes": 0,
     "url": "https://www.facebook.com/1446349291903514",
-    "views": 249,
+    "views": 251,
     "videos": 2,
     "reel_likes": 0,
     "latest": [
      {
       "title": "The Night Shift: The Manager Lied 😨 (Part 2)",
-      "views": 147,
+      "views": 149,
       "published": "2026-12-23T05:56:51Z",
       "url": "https://www.facebook.com/reel/1090216427413356/"
      },
@@ -586,19 +586,35 @@
     }
    ]
   },
+  "wys": {
+   "label": "Would You Survive?",
+   "username": "wouldyousurvive20",
+   "url": "https://www.tiktok.com/@wouldyousurvive20",
+   "posts_sent": 0,
+   "followers": 0,
+   "likes_total": 0,
+   "videos": 2,
+   "connected": true,
+   "views": 0,
+   "latest": [
+    {
+     "title": "I Took a Night Security Job… The Rules Were Wrong 😨 #horror #scarystories #horrortok #cree",
+     "views": 0,
+     "published": "2026-12-23T03:00:47Z",
+     "url": "https://www.tiktok.com/@wouldyousurvive20/video/7722329079193603349?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
+    },
+    {
+     "title": "The School Went Into Lockdown… But That Wasn't the Principal 😨 #horror #scarystories #horr",
+     "views": 0,
+     "published": "2026-12-23T00:01:06Z",
+     "url": "https://www.tiktok.com/@wouldyousurvive20/video/7722282761029045525?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
+    }
+   ]
+  },
   "blocky": {
    "label": "Blocky Nightmares",
    "username": "blockynightmares2",
    "url": "https://www.tiktok.com/@blockynightmares2",
-   "posts_sent": 8,
-   "connected": false,
-   "videos": 8,
-   "latest": []
-  },
-  "wys": {
-   "label": "Would You Survive?",
-   "username": "",
-   "url": "https://www.tiktok.com",
    "posts_sent": 8,
    "connected": false,
    "videos": 8,
