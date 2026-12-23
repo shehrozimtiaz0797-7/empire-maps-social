@@ -268,3 +268,16 @@ def save_social(s):
     except Exception:
         pass
     return out
+
+
+# ---- 23 Dec 21:45: Blocky Nightmares TikTok connected for reading stats (Composio alias blocky-tt); posting stays on Buffer.
+# If the account cannot be read, keep the old Buffer count so nothing disappears from the dashboard.
+TIKTOK["blocky"] = ("Blocky Nightmares", "blocky-tt", "blockynightmares2")
+_blocky_tiktok_old = _blocky_tiktok
+def _blocky_tiktok(out):
+    o = (out.get("tiktok") or {}).get("blocky") or {}
+    if o.get("connected"):
+        return out
+    return _blocky_tiktok_old(out)
+def collect_social():
+    return _wys_tiktok(_blocky_tiktok(_collect_with_tiktok()))
