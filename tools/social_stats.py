@@ -249,3 +249,10 @@ def _wys_tiktok(out):
 _collect_with_blocky = collect_social
 def collect_social():
     return _wys_tiktok(_collect_with_blocky())
+
+
+# ---- 23 Dec: "Would You Survive?" TikTok connected for reading stats (Composio alias wys-tt); posting stays on Buffer.
+TIKTOK["wys"] = ("Would You Survive?", "wys-tt", "wouldyousurvive20")
+
+def _wys_tiktok(out):
+    return out   # real numbers now come from TIKTOK above
