@@ -256,3 +256,15 @@ TIKTOK["wys"] = ("Would You Survive?", "wys-tt", "wouldyousurvive20")
 
 def _wys_tiktok(out):
     return out   # real numbers now come from TIKTOK above
+
+
+# ---- 23 Dec: the Blocky / Would You Survive YouTube numbers (blocky-nightmares stats.yml) lagged hours behind because
+# GitHub delays scheduled runs; refresh them every time this hourly task saves the social numbers.
+_save_social_plain = save_social
+def save_social(s):
+    out = _save_social_plain(s)
+    try:
+        proxy_execute("POST", "/repos/shehrozimtiaz0797-7/blocky-nightmares/actions/workflows/stats.yml/dispatches", "github", body={"ref": "main"})
+    except Exception:
+        pass
+    return out
