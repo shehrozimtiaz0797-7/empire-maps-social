@@ -281,3 +281,27 @@ def _blocky_tiktok(out):
     return _blocky_tiktok_old(out)
 def collect_social():
     return _wys_tiktok(_blocky_tiktok(_collect_with_tiktok()))
+
+# ---- 27 Dec: YouTube watch time (owner: "mere dashboard ma watchtime b show hona chaye"). Only Composio can read YouTube Analytics.
+# Add a channel here once its YouTube is connected in Composio: dashboard key -> (alias, first day of the channel). Read-only.
+WATCH = {"empire": ("empire-maps", "2026-11-14"), "nobody": ("nobody-leaves", "2026-12-15")}
+def collect_watch(out):
+    old = {}
+    try:
+        r, e = proxy_execute("GET", "/repos/shehrozimtiaz0797-7/empire-maps-social/contents/social.json", "github", query_params={"ref": "stats"})
+        old = (json.loads(base64.b64decode(r["content"]).decode()).get("watch") or {}) if not e else {}
+    except Exception: pass
+    res = dict(old)   # a channel that cannot be read keeps its last number
+    for ch, (acc, start) in WATCH.items():
+        try:
+            r, e = run_composio_tool("YOUTUBE_QUERY_ANALYTICS", {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
+                "metrics": "views,estimatedMinutesWatched", "dimensions": "insightTrafficSourceType"}, account=acc)
+            rows = ((r or {}).get("data") or {}).get("rows") or []
+            if rows:
+                t = sum(x[2] for x in rows); res[ch] = {"minutes": t, "outside_feed": t - sum(x[2] for x in rows if x[0] == "SHORTS")}
+        except Exception: pass
+    out["watch"] = res
+    return out
+_collect_before_watch = collect_social
+def collect_social():
+    return collect_watch(_collect_before_watch())
