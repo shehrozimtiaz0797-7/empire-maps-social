@@ -1,15 +1,15 @@
 {
- "updated": "2026-12-26T17:29:44Z",
+ "updated": "2026-12-26T17:35:05Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 92,
   "likes": 92,
   "url": "https://www.facebook.com/1400973856439976",
-  "views25": 14197,
+  "views25": 14200,
   "latest": [
    {
     "title": "How the Delhi Sultanate Shaped Indian History 🗺️",
-    "views": 63,
+    "views": 65,
     "published": "2026-12-26T15:27:42Z",
     "url": "https://www.facebook.com/reel/1467219185582091/"
    },
@@ -21,7 +21,7 @@
    },
    {
     "title": "United States vs Spanish Empire: Who Was Bigger? ⚔️",
-    "views": 2667,
+    "views": 2668,
     "published": "2026-12-25T19:27:32Z",
     "url": "https://www.facebook.com/reel/1144752871701509/"
    },
@@ -56,7 +56,7 @@
     "url": "https://www.facebook.com/reel/1550278080248667/"
    }
   ],
-  "views": 86172,
+  "views": 86175,
   "videos": 131,
   "reel_likes": 257
  },
@@ -65,18 +65,18 @@
   "followers": 37,
   "posts": 130,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 19295,
+  "views25": 19299,
   "latest": [
    {
     "title": "How the Delhi Sultanate Shaped Indian History 🗺️",
-    "views": 122,
+    "views": 124,
     "likes": 0,
     "published": "2026-12-26T15:28:30Z",
     "url": "https://www.instagram.com/reel/DharH1OhYIn/"
    },
    {
     "title": "The Empire Rome Wiped Off the Map 🔥 #shorts",
-    "views": 241,
+    "views": 243,
     "likes": 0,
     "published": "2026-12-26T13:51:35Z",
     "url": "https://www.instagram.com/reel/DhagDo7OqQ4/"
@@ -124,7 +124,7 @@
     "url": "https://www.instagram.com/reel/DhUBf8QPoz1/"
    }
   ],
-  "views": 197395,
+  "views": 197399,
   "likes_total": 1212,
   "comments_total": 33
  },
@@ -445,7 +445,7 @@
     "followers": 1,
     "likes": 1,
     "url": "https://www.facebook.com/1540435052486811",
-    "views": 3685,
+    "views": 3686,
     "videos": 17,
     "reel_likes": 8,
     "latest": [
@@ -457,7 +457,7 @@
      },
      {
       "title": "I Got Locked in School… Then Room 9 Texted Me 😨",
-      "views": 214,
+      "views": 215,
       "published": "2026-12-26T09:13:38Z",
       "url": "https://www.facebook.com/reel/3278864085837509/"
      },
@@ -549,14 +549,14 @@
    "url": "https://www.tiktok.com/@empiremaps01",
    "posts_sent": 38,
    "followers": 11,
-   "likes_total": 457,
+   "likes_total": 460,
    "videos": 37,
    "connected": true,
-   "views": 8941,
+   "views": 8946,
    "latest": [
     {
      "title": "How the Delhi Sultanate Shaped Indian History 🗺️ #history #maps #empire #historytok #fyp",
-     "views": 248,
+     "views": 253,
      "published": "2026-12-26T15:27:26Z",
      "url": "https://www.tiktok.com/@empiremaps01/video/7723634721896271105?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
     },
@@ -601,11 +601,11 @@
    "likes_total": 198,
    "videos": 19,
    "connected": true,
-   "views": 4211,
+   "views": 4214,
    "latest": [
     {
      "title": "POV: Your mirror blinks after you do 😨 (Part 29) #horror #scarystories #horrortok #creepy ",
-     "views": 29,
+     "views": 32,
      "published": "2026-12-26T16:37:48Z",
      "url": "https://www.tiktok.com/@nobodyleaves01/video/7723652857928404242?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
     },
@@ -748,11 +748,11 @@
    "likes_total": 26,
    "videos": 15,
    "connected": true,
-   "views": 1770,
+   "views": 1771,
    "latest": [
     {
      "title": "The Night Shift: Two Managers 😨 (Part 16) #horror #scarystories #horrortok #creepy #animat",
-     "views": 53,
+     "views": 54,
      "published": "2026-12-26T12:02:40Z",
      "url": "https://www.tiktok.com/@blockynightmares2/video/7723581971330256149?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
     },
@@ -793,10 +793,6 @@
   "empire": {
    "minutes": 20933,
    "outside_feed": 3060
-  },
-  "nobody": {
-   "minutes": 1863,
-   "outside_feed": 125
   }
  }
 }
