@@ -1,27 +1,27 @@
 {
- "updated": "2026-12-26T17:35:05Z",
+ "updated": "2026-12-26T17:42:36Z",
  "facebook": {
   "name": "Empire Maps",
   "followers": 92,
   "likes": 92,
   "url": "https://www.facebook.com/1400973856439976",
-  "views25": 14200,
+  "views25": 14211,
   "latest": [
    {
     "title": "How the Delhi Sultanate Shaped Indian History 🗺️",
-    "views": 65,
+    "views": 73,
     "published": "2026-12-26T15:27:42Z",
     "url": "https://www.facebook.com/reel/1467219185582091/"
    },
    {
     "title": "The Empire Rome Wiped Off the Map 🔥 #shorts",
-    "views": 215,
+    "views": 216,
     "published": "2026-12-26T13:50:50Z",
     "url": "https://www.facebook.com/reel/1050112627421559/"
    },
    {
     "title": "United States vs Spanish Empire: Who Was Bigger? ⚔️",
-    "views": 2668,
+    "views": 2669,
     "published": "2026-12-25T19:27:32Z",
     "url": "https://www.facebook.com/reel/1144752871701509/"
    },
@@ -33,7 +33,7 @@
    },
    {
     "title": "The Country Erased From the Map for 123 Years 🗺️ #shorts",
-    "views": 232,
+    "views": 233,
     "published": "2026-12-25T14:23:13Z",
     "url": "https://www.facebook.com/reel/2032252537761087/"
    },
@@ -56,7 +56,7 @@
     "url": "https://www.facebook.com/reel/1550278080248667/"
    }
   ],
-  "views": 86175,
+  "views": 86186,
   "videos": 131,
   "reel_likes": 257
  },
@@ -65,18 +65,18 @@
   "followers": 37,
   "posts": 130,
   "url": "https://www.instagram.com/empiremaps01",
-  "views25": 19299,
+  "views25": 19312,
   "latest": [
    {
     "title": "How the Delhi Sultanate Shaped Indian History 🗺️",
-    "views": 124,
+    "views": 127,
     "likes": 0,
     "published": "2026-12-26T15:28:30Z",
     "url": "https://www.instagram.com/reel/DharH1OhYIn/"
    },
    {
     "title": "The Empire Rome Wiped Off the Map 🔥 #shorts",
-    "views": 243,
+    "views": 252,
     "likes": 0,
     "published": "2026-12-26T13:51:35Z",
     "url": "https://www.instagram.com/reel/DhagDo7OqQ4/"
@@ -90,7 +90,7 @@
    },
    {
     "title": "How the Empire of Japan Dominated East Asia 🗾",
-    "views": 1097,
+    "views": 1098,
     "likes": 20,
     "published": "2026-12-25T15:29:30Z",
     "url": "https://www.instagram.com/reel/DhYGdIDtQfs/"
@@ -124,7 +124,7 @@
     "url": "https://www.instagram.com/reel/DhUBf8QPoz1/"
    }
   ],
-  "views": 197399,
+  "views": 197412,
   "likes_total": 1212,
   "comments_total": 33
  },
@@ -552,11 +552,11 @@
    "likes_total": 460,
    "videos": 37,
    "connected": true,
-   "views": 8946,
+   "views": 8951,
    "latest": [
     {
      "title": "How the Delhi Sultanate Shaped Indian History 🗺️ #history #maps #empire #historytok #fyp",
-     "views": 253,
+     "views": 258,
      "published": "2026-12-26T15:27:26Z",
      "url": "https://www.tiktok.com/@empiremaps01/video/7723634721896271105?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
     },
@@ -601,11 +601,11 @@
    "likes_total": 198,
    "videos": 19,
    "connected": true,
-   "views": 4214,
+   "views": 4216,
    "latest": [
     {
      "title": "POV: Your mirror blinks after you do 😨 (Part 29) #horror #scarystories #horrortok #creepy ",
-     "views": 32,
+     "views": 34,
      "published": "2026-12-26T16:37:48Z",
      "url": "https://www.tiktok.com/@nobodyleaves01/video/7723652857928404242?utm_campaign=tt4d_open_api&utm_source=awb5tr58jr4e70ox"
     },
@@ -791,8 +791,8 @@
  },
  "watch": {
   "empire": {
-   "minutes": 20933,
-   "outside_feed": 3060
+   "minutes": 20938,
+   "long": 708
   }
  }
 }
