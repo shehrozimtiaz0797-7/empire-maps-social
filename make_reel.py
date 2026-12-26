@@ -7,8 +7,20 @@ SRC = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipelin
 HANDLE = "@empiremaps1857"
 os.makedirs("out", exist_ok=True)
 os.makedirs("tmp", exist_ok=True)
+def fetch(url, dest, tries=6):
+    # raw.githubusercontent.com sometimes answers 503 (e.g. "Backend.max_conn reached"); wait and try again.
+    import time
+    for i in range(tries):
+        try:
+            return urllib.request.urlretrieve(url, dest)
+        except Exception as e:
+            if i == tries - 1:
+                raise
+            print(f"download failed ({e}); retry {i + 1}")
+            time.sleep(10 * (i + 1))
+
 for f in ("final.mp4", "pipeline.log"):
-    urllib.request.urlretrieve(SRC + f, "tmp/" + f)
+    fetch(SRC + f, "tmp/" + f)
 # script.json is not always on the qa branch (e.g. 'preview' pushes); the title then comes from YouTube oEmbed.
 try:
     urllib.request.urlretrieve(SRC + "script.json", "tmp/script.json")
