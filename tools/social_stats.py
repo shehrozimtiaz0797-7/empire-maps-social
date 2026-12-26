@@ -284,14 +284,14 @@ def collect_social():
 
 # ---- 27 Dec: YouTube watch time (owner: "mere dashboard ma watchtime b show hona chaye"). Only Composio can read YouTube Analytics.
 # Add a channel here once its YouTube is connected in Composio: dashboard key -> (alias, first day of the channel). Read-only.
-WATCH = {"empire": ("empire-maps", "2026-11-14"), "nobody": ("nobody-leaves", "2026-12-15")}
+WATCH = {"empire": ("empire-maps", "2026-11-14")}   # owner: Empire Maps only
 def collect_watch(out):
     old = {}
     try:
         r, e = proxy_execute("GET", "/repos/shehrozimtiaz0797-7/empire-maps-social/contents/social.json", "github", query_params={"ref": "stats"})
         old = (json.loads(base64.b64decode(r["content"]).decode()).get("watch") or {}) if not e else {}
     except Exception: pass
-    res = dict(old)   # a channel that cannot be read keeps its last number
+    res = {k: v for k, v in old.items() if k in WATCH}   # a channel that cannot be read keeps its last number
     for ch, (acc, start) in WATCH.items():
         try:
             r, e = run_composio_tool("YOUTUBE_QUERY_ANALYTICS", {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
