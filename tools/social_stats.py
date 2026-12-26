@@ -295,10 +295,10 @@ def collect_watch(out):
     for ch, (acc, start) in WATCH.items():
         try:
             r, e = run_composio_tool("YOUTUBE_QUERY_ANALYTICS", {"ids": "channel==MINE", "startDate": start, "endDate": dt.date.today().isoformat(),
-                "metrics": "views,estimatedMinutesWatched", "dimensions": "insightTrafficSourceType"}, account=acc)
+                "metrics": "views,estimatedMinutesWatched", "dimensions": "creatorContentType"}, account=acc)
             rows = ((r or {}).get("data") or {}).get("rows") or []
             if rows:
-                t = sum(x[2] for x in rows); res[ch] = {"minutes": t, "outside_feed": t - sum(x[2] for x in rows if x[0] == "SHORTS")}
+                t = sum(x[2] for x in rows); res[ch] = {"minutes": t, "long": sum(x[2] for x in rows if x[0] == "videoOnDemand")}   # long videos = what Studio > Earn counts (11 h there on 21 Dec)
         except Exception: pass
     out["watch"] = res
     return out
