@@ -9,10 +9,11 @@ name: Post reels to Facebook & Instagram (GitHub mode)
 # choose mode "test" to try it without publishing anything.
 on:
   schedule:
-    - cron: "55 20 * * *"   # 04:55 MY
-    - cron: "55 2 * * *"    # 10:55 MY
-    - cron: "55 6 * * *"    # 14:55 MY
-    - cron: "55 16 * * *"   # 00:55 MY
+    # 28 Dec: a Short must be public already AND still be the newest on the qa branch (public 7, 11, 19, 0 MY; the next upload replaces it at about 8:52, 12:52, 22:52, 2:52)
+    - cron: "3 0 * * *"     # 08:03 MY
+    - cron: "7 4 * * *"     # 12:07 MY
+    - cron: "33 12 * * *"   # 20:33 MY
+    - cron: "33 17 * * *"   # 01:33 MY
   workflow_dispatch:
     inputs:
       mode:
