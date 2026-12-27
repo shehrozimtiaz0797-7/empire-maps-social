@@ -298,7 +298,7 @@ def collect_watch(out):
                 "metrics": "views,estimatedMinutesWatched", "dimensions": "creatorContentType"}, account=acc)
             rows = ((r or {}).get("data") or {}).get("rows") or []
             if rows:
-                t = sum(x[2] for x in rows); res[ch] = {"minutes": t, "long": sum(x[2] for x in rows if x[0] == "videoOnDemand")}   # long videos = what Studio > Earn counts (11 h there on 21 Dec)
+                t = sum(x[2] for x in rows); live = [x for x in rows if x[0] == "liveStream"]; res[ch] = {"minutes": t, "long": sum(x[2] for x in rows if x[0] in ("videoOnDemand", "liveStream")), "live": sum(x[2] for x in live), "live_views": sum(x[1] for x in live)}   # long videos = what Studio > Earn counts (11 h there on 21 Dec)
         except Exception: pass
     out["watch"] = res
     return out
