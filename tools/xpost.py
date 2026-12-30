@@ -20,7 +20,7 @@ CH = {
     "stick": {"name": "Stick Happens", "page": "1493696643828821", "ig_acc": "stick-happens-ig", "ig_id": "29455275297478253",
               "tags": "#stickman #comedy #funny #relatable #animation"},
     "nobody": {"name": "Nobody Leaves", "page": "1555890704278921", "ig_acc": "nobody-leaves-ig", "ig_id": "29522490477373908",
-               "tags": "#horror #scary #horrorstories #creepy #stickman"},
+               "tags": "#horror #scary #horrorstories #creepy #foundfootage"},
 }
 MAX_AGE_H = 48   # do not back-post Shorts older than this (the first run starts with the newest ones)
 
@@ -119,6 +119,13 @@ def _nobody_new(items):
         vid = h.get("video")
         k = "nobody:" + str(vid)
         if not vid or k in items:
+            continue
+        if str(h.get("id", "")).startswith("nc-"):   # 31 Dec 2026: night cameras, every film has its own branch nc/<id>
+            try:
+                out.append((k, {"ch": "nobody", "videoId": vid, "title": h["title"], "publishAt": h.get("publishAt"),
+                                "url": _raw("khufia-ghar", _branch_sha("khufia-ghar", "nc/" + h["id"]), "final.mp4")}))
+            except Exception as e:
+                print("no film yet", h["id"], str(e)[:120])
             continue
         mp4 = prev.get(_base(h["title"])[:40])
         if not mp4 or mp4 not in tree:
