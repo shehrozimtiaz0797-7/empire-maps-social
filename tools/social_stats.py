@@ -320,3 +320,16 @@ def _zikr_tiktok(out):
 _collect_before_zikr = collect_social
 def collect_social():
     return _zikr_tiktok(_collect_before_zikr())
+
+# ---- 31 Dec 2026: Zikr Minute TikTok: real numbers once the Composio alias zikr-tt exists; until then the sent posts with their titles (views unknown).
+TIKTOK["zikr"] = ("Zikr Minute", "zikr-tt", "zikrminute")
+_zikr_tiktok_sent = _zikr_tiktok
+def _zikr_tiktok(out):
+    if ((out.get("tiktok") or {}).get("zikr") or {}).get("connected"): return out
+    _zikr_tiktok_sent(out); z = out["tiktok"]["zikr"]
+    try:
+        rd = lambda repo, p: json.loads(base64.b64decode(proxy_execute("GET", "/repos/shehrozimtiaz0797-7/%s/contents/%s" % (repo, p), "github", query_params={"ref": "main"})[0]["content"]).decode())
+        led = rd("blocky-nightmares", "zikr-tiktok.json"); names = {v["item"]: v["title"].split(" | ")[0] for v in rd("empire-maps-pipeline", "zikr/state.json")["slots"].values()}
+        z["latest"] = [{"title": names.get(k, k), "views": None, "published": v["at"], "url": z["url"]} for k, v in sorted(led.items(), key=lambda x: x[1]["at"], reverse=True) if v["at"] <= dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")][:6]
+    except Exception as e: print("zikr tiktok titles", str(e)[:200])
+    return out
