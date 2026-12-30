@@ -306,14 +306,14 @@ _collect_before_watch = collect_social
 def collect_social():
     return collect_watch(_collect_before_watch())
 
-# ---- 30 Dec 2026: Zikr Minute (6th channel). TikTok goes through Buffer: only the number of posts sent is known (zikr/social.json in empire-maps-pipeline).
+# ---- 30 Dec 2026: Zikr Minute (6th channel). TikTok goes through Buffer: only the number of posts sent is known (zikr-tiktok.json in blocky-nightmares).
 OTHERS["zikr"] = {"label": "Zikr Minute", "page": "1491444164062401", "fb_acc": "zikr-fb", "ig_acc": "zikr-ig"}
 def _zikr_tiktok(out):
     n = 0
     try:
-        r, e = proxy_execute("GET", "/repos/shehrozimtiaz0797-7/empire-maps-pipeline/contents/zikr/social.json", "github", query_params={"ref": "main"})
+        r, e = proxy_execute("GET", "/repos/shehrozimtiaz0797-7/blocky-nightmares/contents/zikr-tiktok.json", "github", query_params={"ref": "main"})
         now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-        n = 0 if e else sum(1 for v in json.loads(base64.b64decode(r["content"]).decode()).values() if v.get("tt") and v.get("at", "") <= now)
+        n = 0 if e else sum(1 for v in json.loads(base64.b64decode(r["content"]).decode()).values() if v.get("at", "") <= now)
     except Exception: pass
     out.setdefault("tiktok", {})["zikr"] = {"label": "Zikr Minute", "username": "zikrminute", "url": "https://www.tiktok.com/@zikrminute", "posts_sent": n, "connected": False, "videos": n, "latest": []}
     return out
