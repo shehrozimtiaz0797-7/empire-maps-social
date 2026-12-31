@@ -44,6 +44,7 @@ def check(back=26, ahead=8, grace=40):
                 s = (T + dt.timedelta(days=d)).replace(hour=h, minute=0, second=0, microsecond=0); age = (T - s).total_seconds() / 60; iso = s.strftime("%Y-%m-%dT%H:%MZ")
                 if age > back * 60 or age < -ahead * 60 or -ahead * 60 <= age < 0 and c == "empire": continue
                 v = [x for x in F[c] if abs((t_(x[0]) - s).total_seconds()) < 1500]
+                if c == "zikr" and iso < "2026-12-30T17": continue   # the channel began then
                 if not v: bad.append((c, iso, "no video for this time", "")); continue
                 if age < grace: continue
                 for x in v[:1]:
