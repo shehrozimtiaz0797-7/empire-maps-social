@@ -254,4 +254,8 @@ def record(item):
         v["fails"] = v.get("fails", 0) + 1
     v["posted"] = _now().strftime("%Y-%m-%dT%H:%M:%SZ")
     save(led, sha, f"xpost: {item['ch']} {item['videoId']} fb={v.get('fb')} ig={v.get('ig')}")
+    try:   # 31 Dec 2026: GitHub's own clock started TikTok only 3 times a day; every Facebook/Instagram post now starts it too
+        proxy_execute("POST", "/repos/%s/empire-maps-social/actions/workflows/tiktok-x.yml/dispatches" % OWNER, "github", body={"ref": "main", "inputs": {"mode": "post"}})
+    except Exception as e:
+        print("TikTok not started:", str(e)[:120])
     return v
