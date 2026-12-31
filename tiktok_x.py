@@ -77,37 +77,38 @@ def main():
         tt = find(chs, MATCH[ch])
         if not tt:
             print(ch, ": no TikTok channel with that name in Buffer"); bad += 1; continue
+        # 31 Dec 2026 (owner: every video everywhere at its own time): films are planned in Buffer up to 46 h ahead for the exact YouTube time;
+        # films that are late are all sent, 25 minutes apart
         due = []
         for k, v in xp.items():
-            if v["ch"] != ch or k in led or not v.get("url"):
-                continue
-            if not v.get("publishAt"):
+            if v["ch"] != ch or k in led or not v.get("url") or not v.get("publishAt"):
                 continue
             pa = dt.datetime.fromisoformat(v["publishAt"].replace("Z", "+00:00"))
-            if pa > NOW or (NOW - pa).total_seconds() > 48 * 3600:
+            if -46 * 3600 < (NOW - pa).total_seconds() < 48 * 3600:
+                due.append((pa, k, v))
+        late = 0
+        for pa, k, v in sorted(due, key=lambda x: x[0]):
+            if pa <= NOW and not public(v["videoId"]):
                 continue
-            due.append((v["publishAt"], k, v))
-        for _, k, v in sorted(due):
-            if not public(v["videoId"]):
-                continue
+            if pa > NOW + dt.timedelta(minutes=4):
+                at = pa
+            else:
+                at = NOW + dt.timedelta(minutes=4 + 25 * late); late += 1
             title = re.sub(r"\s*#shorts\s*$", "", v["title"], flags=re.I).strip()
-            # 20 Dec: no YouTube mention on TikTok (TikTok shows posts that send people off-platform to fewer viewers)
-            text = f"{title}\n\n{TAGS[ch]}"
-            q = """mutation { createPost(input: { text: %s, channelId: %s, schedulingType: automatic, mode: shareNow,
-              assets: [ { video: { url: %s } } ] }) { ... on PostActionSuccess { post { id status } } ... on MutationError { message } } }""" % (
-                s(text), s(tt["id"]), s(v["url"]))
+            text = f"{title}\n\n{TAGS[ch]}"   # 20 Dec: no YouTube mention on TikTok
+            q = """mutation { createPost(input: { text: %s, channelId: %s, schedulingType: automatic, mode: customScheduled, dueAt: %s,
+              assets: [ { video: { url: %s } } ] }) { ... on PostActionSuccess { post { id status dueAt } } ... on MutationError { message } } }""" % (
+                s(text), s(tt["id"]), s(at.strftime("%Y-%m-%dT%H:%M:%SZ")), s(v["url"]))
             try:
                 res = gql(q)["createPost"]
             except Exception as e:
                 print(ch, "failed:", e); bad += 1; break
             if res.get("message"):
                 print(ch, "Buffer refused:", res["message"]); bad += 1; break
-            led[k] = {"title": title, "buffer_post_id": (res.get("post") or {}).get("id"), "posted_utc": NOW.strftime("%Y-%m-%dT%H:%M:%SZ"),
+            led[k] = {"title": title, "buffer_post_id": (res.get("post") or {}).get("id"), "posted_utc": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                       "channel": tt.get("name")}
-            print(ch, "-> TikTok", tt.get("name"), ":", title)
-            break  # one per channel per run
-        else:
-            print(ch, "nothing due")
+            json.dump(led, open(LEDGER, "w"), indent=1, ensure_ascii=False)
+            print(ch, "-> TikTok", tt.get("name"), at.strftime("%d %b %H:%M UTC"), ":", title)
     json.dump(led, open(LEDGER, "w"), indent=1, ensure_ascii=False)
     if bad:
         sys.exit(1)
