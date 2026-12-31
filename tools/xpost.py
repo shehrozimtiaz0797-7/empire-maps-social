@@ -144,6 +144,10 @@ def remember():
         led["items"][k] = v
     if new:
         save(led, sha, f"xpost: remember {len(new)} Shorts")
+        try:   # plans the new films on TikTok for their exact time
+            proxy_execute("POST", "/repos/%s/empire-maps-social/actions/workflows/tiktok-x.yml/dispatches" % OWNER, "github", body={"ref": "main", "inputs": {"mode": "post"}})
+        except Exception as e:
+            print("TikTok not started:", str(e)[:120])
     return len(new)
 
 
