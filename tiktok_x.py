@@ -104,7 +104,7 @@ def main():
             except Exception as e:
                 print(ch, "failed:", e); bad += 1; break
             if res.get("message"):
-                print(ch, "Buffer refused:", res["message"]); bad += 1; break
+                print(ch, "Buffer refused:", res["message"]); bad += "limit reached" not in res["message"]; break   # 10 planned posts are the most Buffer allows; the next run goes on
             led[k] = {"title": title, "buffer_post_id": (res.get("post") or {}).get("id"), "posted_utc": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                       "channel": tt.get("name")}
             json.dump(led, open(LEDGER, "w"), indent=1, ensure_ascii=False)
