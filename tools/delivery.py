@@ -57,6 +57,7 @@ def check(back=26, ahead=8, grace=40):
 def report(R):
     print("RESULT", R["at"], "places in order:", R["good"], "| problems:", len(R["bad"]))
     for b in R["bad"]: print("PROBLEM", *b, sep=" | ")
+    if any("TikTok" in b[2] for b in R["bad"]): print("NOTE TikTok: a late film goes out alone, 3 hours from every other post, at most 5 posts in 24 hours (1 Jan 2027: ten late films in one evening were taken as spam). tiktok(c) keeps to this by itself; 'waits for a free time' in its log is right. Never send many at once, never the same film twice.")
 def post_start(c):
     """Facebook at once, Instagram container; None = nothing due"""
     g = {"run_composio_tool": run_composio_tool, "proxy_execute": proxy_execute}
