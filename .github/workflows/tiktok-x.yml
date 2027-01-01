@@ -20,6 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # the newest ledger, also when this run had to wait for another one (1 Jan 2027: double posts)
       - name: Post to TikTok through Buffer
         env:
           BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
