@@ -39,6 +39,7 @@ jobs:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     steps:
       - uses: actions/checkout@v4
+        with: {ref: main}   # the newest ledger, also when this run had to wait for another one (1 Jan 2027: double posts)
       - name: Newest reel
         id: reel
         run: |
