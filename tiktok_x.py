@@ -39,8 +39,17 @@ def channels():
     out = []
     for o in gql("query { account { organizations { id name } } }")["account"]["organizations"]:
         for c in gql("query { channels(input: { organizationId: %s }) { id name service } }" % s(o["id"]))["channels"]:
-            out.append(c)
+            out.append(dict(c, org=o["id"]))
     return out
+
+
+norm = lambda x: re.sub(r"[^a-z0-9]", "", re.sub(r"#\w+", "", x or "").lower())[:40]
+
+
+def have(tt):
+    """what Buffer already holds for this TikTok account (planned and sent): [(short title, time, status)]; 1 Jan 2027: two Shorts went out twice"""
+    d = gql("query { posts(input: { organizationId: %s, filter: { channelIds: [%s] } }, first: 50) { edges { node { status dueAt sentAt text } } } }" % (s(tt["org"]), s(tt["id"])))
+    return [(norm(n["text"]), dt.datetime.fromisoformat((n.get("sentAt") or n.get("dueAt") or "2000-01-01T00:00:00Z").replace("Z", "+00:00")), n.get("status")) for n in (e["node"] for e in d["posts"]["edges"])]
 
 
 def find(chs, words):
@@ -67,6 +76,10 @@ def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "post"
     chs = channels()
     if mode == "list":
+        for ch in MATCH:
+            tt = find(chs, MATCH[ch])
+            for n, at, st in sorted(have(tt), key=lambda x: x[1])[-16:]:
+                print("PLAN", ch, at.strftime("%d %b %H:%M UTC"), st, n)
         for c in chs:
             print(c.get("service"), "|", c.get("name"), "|", c.get("id"))
         return
@@ -86,14 +99,29 @@ def main():
             pa = dt.datetime.fromisoformat(v["publishAt"].replace("Z", "+00:00"))
             if -46 * 3600 < (NOW - pa).total_seconds() < 48 * 3600:
                 due.append((pa, k, v))
+        try:
+            old = have(tt)
+        except Exception as e:
+            print(ch, "failed: cannot see what is planned, so nothing is sent:", e); bad += 1; continue
+        # TikTok marks many posts in a short time, or the same post twice, as spam (1 Jan 2027). So: at most ONE late film per run,
+        # 3 hours away from every other post, never more than 5 posts in 24 hours, and nothing that Buffer already has.
         late = 0
         for pa, k, v in sorted(due, key=lambda x: x[0]):
             if pa <= NOW and not public(v["videoId"]):
                 continue
+            if any(n == norm(v["title"]) and st != "error" for n, _, st in old):
+                print(ch, "already in Buffer, not sent again:", v["title"])
+                led[k] = {"title": v["title"], "buffer_post_id": "already there", "posted_utc": pa.strftime("%Y-%m-%dT%H:%M:%SZ"), "channel": tt.get("name")}
+                continue
             if pa > NOW + dt.timedelta(minutes=4):
                 at = pa
             else:
-                at = NOW + dt.timedelta(minutes=4 + 25 * late); late += 1
+                at = NOW + dt.timedelta(minutes=5)
+                near = [x for _, x, _ in old if abs((x - at).total_seconds()) < 3 * 3600]
+                day = [x for _, x, _ in old if abs((x - at).total_seconds()) < 24 * 3600 and x <= at]
+                if late or near or len(day) >= 5:
+                    print(ch, "waits for a free time:", v["title"]); continue
+                late += 1
             title = re.sub(r"\s*#shorts\s*$", "", v["title"], flags=re.I).strip()
             text = f"{title}\n\n{TAGS[ch]}"   # 20 Dec: no YouTube mention on TikTok
             q = """mutation { createPost(input: { text: %s, channelId: %s, schedulingType: automatic, mode: customScheduled, dueAt: %s,
@@ -108,6 +136,7 @@ def main():
             led[k] = {"title": title, "buffer_post_id": (res.get("post") or {}).get("id"), "posted_utc": at.strftime("%Y-%m-%dT%H:%M:%SZ"),
                       "channel": tt.get("name")}
             json.dump(led, open(LEDGER, "w"), indent=1, ensure_ascii=False)
+            old.append((norm(v["title"]), at, "scheduled"))
             print(ch, "-> TikTok", tt.get("name"), at.strftime("%d %b %H:%M UTC"), ":", title)
     json.dump(led, open(LEDGER, "w"), indent=1, ensure_ascii=False)
     if bad:
