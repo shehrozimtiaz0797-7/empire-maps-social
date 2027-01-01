@@ -52,6 +52,12 @@ def have(tt):
     return [(norm(n["text"]), dt.datetime.fromisoformat((n.get("sentAt") or n.get("dueAt") or "2000-01-01T00:00:00Z").replace("Z", "+00:00")), n.get("status")) for n in (e["node"] for e in d["posts"]["edges"])]
 
 
+def refused(tt):
+    """posts that Buffer / TikTok did NOT publish (daily limit, spam block): {buffer post id: (short title, message)}; 1 Jan 2027: such a film stayed in the ledger as sent"""
+    d = gql("query { posts(input: { organizationId: %s, filter: { channelIds: [%s] } }, first: 50) { edges { node { id status text error { message } } } } }" % (s(tt["org"]), s(tt["id"])))
+    return {n["id"]: (norm(n["text"]), (n.get("error") or {}).get("message") or "") for n in (e["node"] for e in d["posts"]["edges"]) if n.get("status") == "error"}
+
+
 def find(chs, words):
     for c in chs:
         if str(c.get("service", "")).lower() != "tiktok":
@@ -96,6 +102,19 @@ def main():
             print(ch, ": no TikTok channel with that name in Buffer"); bad += 1; continue
         # 31 Dec 2026 (owner: every video everywhere at its own time): films are planned in Buffer up to 46 h ahead for the exact YouTube time;
         # films that are late are all sent, 25 minutes apart
+        try:
+            old, no = have(tt), refused(tt)
+        except Exception as e:
+            print(ch, "failed: cannot see what is planned, so nothing is sent:", e); bad += 1; continue
+        # a film that was certainly not published goes back in the line (at most 3 tries); any other error needs a look at the account first
+        for k in [k for k, x in led.items() if x.get("buffer_post_id") in no]:
+            n, msg = no[led[k]["buffer_post_id"]]
+            if any(o == n and st != "error" for o, _, st in old):
+                continue
+            if sum(x[0] == n for x in no.values()) < 3 and ("posting limit" in msg or "blocked it from publishing" in msg):
+                print(ch, "was not published, back in the line:", led[k]["title"], "|", msg[:90]); del led[k]
+            else:
+                print(ch, "was not published, look at the account:", led[k]["title"], "|", msg[:200])
         due = []
         for k, v in xp.items():
             if v["ch"] != ch or k in led or not v.get("url") or not v.get("publishAt"):
@@ -103,10 +122,6 @@ def main():
             pa = dt.datetime.fromisoformat(v["publishAt"].replace("Z", "+00:00"))
             if -46 * 3600 < (NOW - pa).total_seconds() < 48 * 3600:
                 due.append((pa, k, v))
-        try:
-            old = have(tt)
-        except Exception as e:
-            print(ch, "failed: cannot see what is planned, so nothing is sent:", e); bad += 1; continue
         # TikTok marks many posts in a short time, or the same post twice, as spam (1 Jan 2027). So: at most ONE late film per run,
         # 3 hours away from every other post, never more than 5 posts in 24 hours, and nothing that Buffer already has.
         late = 0
@@ -122,7 +137,7 @@ def main():
             else:
                 at = NOW + dt.timedelta(minutes=5)
                 near = [x for _, x, _ in old if abs((x - at).total_seconds()) < 3 * 3600]
-                day = [x for _, x, _ in old if abs((x - at).total_seconds()) < 24 * 3600 and x <= at]
+                day = [x for _, x, st in old if st != "error" and abs((x - at).total_seconds()) < 24 * 3600 and x <= at]
                 if late or near or len(day) >= 5:
                     print(ch, "waits for a free time:", v["title"]); continue
                 late += 1
