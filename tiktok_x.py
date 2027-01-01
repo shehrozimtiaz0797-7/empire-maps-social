@@ -80,6 +80,10 @@ def main():
             tt = find(chs, MATCH[ch])
             for n, at, st in sorted(have(tt), key=lambda x: x[1])[-16:]:
                 print("PLAN", ch, at.strftime("%d %b %H:%M UTC"), st, n)
+            d = gql("query { posts(input: { organizationId: %s, filter: { channelIds: [%s] } }, first: 50) { edges { node { id status dueAt text error { message } } } } }" % (s(tt["org"]), s(tt["id"])))
+            for n in (e["node"] for e in d["posts"]["edges"]):
+                if n["status"] == "error":
+                    print("ERROR", ch, n["id"], n["dueAt"], n["text"][:50].replace("\n", " "), "|", json.dumps(n.get("error"))[:400])
         for c in chs:
             print(c.get("service"), "|", c.get("name"), "|", c.get("id"))
         return
