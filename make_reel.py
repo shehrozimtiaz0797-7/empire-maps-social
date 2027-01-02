@@ -4,6 +4,24 @@ import json, os, re, subprocess, urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 SRC = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/qa/"
+def due():
+    """2 Jan 2027 (times 11:20 AM, 2, 6, 9 PM): videos wait for their time while newer ones are made already. Takes the oldest video of the last 48 hours that is
+    public, not in posted.json and has its own branch reel/<id> in empire-maps-pipeline. None = the newest one on qa, as before."""
+    import datetime as dt
+    root = "https://raw.githubusercontent.com/shehrozimtiaz0797-7/empire-maps-pipeline/"
+    def ok(u):
+        try: return urllib.request.urlopen(urllib.request.Request(u, method="GET"), timeout=30).status == 200
+        except Exception: return False
+    hist = json.load(urllib.request.urlopen(root + "main/history.json", timeout=60)); done = open("posted.json", encoding="utf-8").read()
+    for h in hist[-16:]:
+        v = h.get("videoId"); age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(h["date"].replace("Z", "+00:00"))
+        if not v or v in done or age > dt.timedelta(hours=48): continue
+        if ok("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v) and ok(root + "refs/heads/reel/" + v + "/pipeline.log"): return root + "refs/heads/reel/" + v + "/"
+try:
+    SRC = due() or SRC
+except Exception as e:
+    print("list of waiting videos not readable:", e)
+print("source:", SRC)
 HANDLE = "@empiremaps1857"
 os.makedirs("out", exist_ok=True)
 os.makedirs("tmp", exist_ok=True)
@@ -35,7 +53,7 @@ yt = m[-1] if m else "https://youtube.com/" + HANDLE
 # Do not make a reel for a Short that is still private (scheduled): the YouTube link would not work yet.
 import datetime, sys
 sched = re.findall(r"private, goes public (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})", log)
-if m and sched and log.rfind(sched[-1]) > log.rfind(m[-1]) - 1:
+if "/reel/" not in SRC and m and sched and log.rfind(sched[-1]) > log.rfind(m[-1]) - 1:
     when = datetime.datetime.fromisoformat(sched[-1]).replace(tzinfo=datetime.timezone.utc)
     if when > datetime.datetime.now(datetime.timezone.utc):
         print(f"Newest Short {yt} is private until {sched[-1]}Z; no reel this run.")
