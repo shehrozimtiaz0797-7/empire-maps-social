@@ -333,3 +333,7 @@ def _zikr_tiktok(out):
         z["latest"] = [{"title": names.get(k, k), "views": None, "published": v["at"], "url": z["url"]} for k, v in sorted(led.items(), key=lambda x: x[1]["at"], reverse=True) if v["at"] <= dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")][:6]
     except Exception as e: print("zikr tiktok titles", str(e)[:200])
     return out
+
+# ---- 2 Jan 2027: Welcome to Duskville (7th channel; also on the client page, owner's wish). All accounts are connected in Composio.
+OTHERS["dusk"] = {"label": "Welcome to Duskville", "page": "1581042811756886", "fb_acc": "duskville-fb", "ig_acc": "duskville-ig"}
+TIKTOK["dusk"] = ("Welcome to Duskville", "duskville-tt", "welcometoduskville")
