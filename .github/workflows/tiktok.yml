@@ -10,10 +10,10 @@ on:
     workflows: ["Make social reel (from the newest Empire Maps Short)"]
     types: [completed]
   schedule:
-    - cron: "22 0 * * *"    # 08:22 MY (28 Dec: after the reels of 7, 11, 19 and 0 o'clock and their backups)
-    - cron: "27 4 * * *"    # 12:27 MY
-    - cron: "3 13 * * *"    # 21:03 MY
-    - cron: "3 18 * * *"    # 02:03 MY
+    - cron: "27 4 * * *"    # 12:27 MY (2 Jan 2027: after the reels of 11:20, 14, 18, 21 MY and their backups)
+    - cron: "7 7 * * *"     # 15:07 MY
+    - cron: "7 11 * * *"    # 19:07 MY
+    - cron: "7 14 * * *"    # 22:07 MY
   workflow_dispatch:
     inputs:
       mode:
