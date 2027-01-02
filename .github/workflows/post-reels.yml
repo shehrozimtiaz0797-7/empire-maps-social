@@ -10,10 +10,11 @@ name: Post reels to Facebook & Instagram (GitHub mode)
 on:
   schedule:
     # 28 Dec: a Short must be public already AND still be the newest on the qa branch (public 7, 11, 19, 0 MY; the next upload replaces it at about 8:52, 12:52, 22:52, 2:52)
-    - cron: "3 0 * * *"     # 08:03 MY
+    # 2 Jan 2027: public 11:20, 14, 18, 21 MY; every video has its own branch now, see due() in make_reel.py
     - cron: "7 4 * * *"     # 12:07 MY
-    - cron: "33 12 * * *"   # 20:33 MY
-    - cron: "33 17 * * *"   # 01:33 MY
+    - cron: "47 6 * * *"    # 14:47 MY
+    - cron: "47 10 * * *"   # 18:47 MY
+    - cron: "47 13 * * *"   # 21:47 MY
   workflow_dispatch:
     inputs:
       mode:
