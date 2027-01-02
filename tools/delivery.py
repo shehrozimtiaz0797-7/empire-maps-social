@@ -3,7 +3,7 @@
 # Repairs (each function is quick; start and finish in two different cells): h = g['post_start'](channel) ; g['post_finish'](h) ; g['tiktok'](channel)
 import base64, contextlib, datetime as dt, io, json, re, urllib.request
 OW = "shehrozimtiaz0797-7"; UTC = dt.timezone.utc
-SLOTS = {"empire": (23, 3, 11, 16), "nobody": (23, 1, 3, 13), "stick": (0, 3, 10, 12), "blocky": (23, 2, 9, 11), "wys": (0, 3, 12, 14), "zikr": (2, 8, 13, 17), "dusk": (23, 1, 3, 13)}
+SLOTS = {"empire": (23, 3, 11, 16), "nobody": (23, 1, 3, 13), "stick": (0, 3, 10, 12), "blocky": (23, 2, 9, 11), "wys": (), "zikr": (2, 8, 13, 17), "dusk": (23, 1, 3, 13)}
 TT = {"empire": "empire-maps-tt", "nobody": "nobody-leaves-tt", "stick": "stick-happens-tt", "blocky": "blocky-tt", "wys": "wys-tt", "zikr": "zikr-tt", "dusk": "duskville-tt"}
 FLOW = {"empire": ("empire-maps-social", "tiktok.yml"), "nobody": ("empire-maps-social", "tiktok-x.yml"), "stick": ("empire-maps-social", "tiktok-x.yml"), "zikr": ("blocky-nightmares", "zikr-tiktok.yml"), "dusk": ("blocky-nightmares", "dusk-tiktok.yml")}
 def _quiet(f, *a, **k):
