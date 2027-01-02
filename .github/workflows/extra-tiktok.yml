@@ -1,0 +1,32 @@
+name: TikTok - one extra Empire video (Buffer)
+# By hand or from a Claude task: posts one finished film (public link) on the Empire Maps TikTok. Same ledger as tiktok.yml, so never twice.
+on:
+  workflow_dispatch:
+    inputs:
+      url: {description: 'public link of the mp4', required: true}
+      title: {description: 'title (same as on YouTube)', required: true}
+      caption: {description: 'TikTok text', required: true}
+      youtube: {description: 'YouTube link', default: ''}
+permissions: {contents: write}
+concurrency: {group: social-tiktok, cancel-in-progress: false}
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: {ref: main}
+      - env:
+          BUFFER_API_KEY: ${{ secrets.BUFFER_API_KEY }}
+          REEL_URL: ${{ inputs.url }}
+          T: ${{ inputs.title }}
+          C: ${{ inputs.caption }}
+          Y: ${{ inputs.youtube }}
+          META_FILE: /tmp/meta.json
+          MODE: post
+        run: |
+          python3 -c "import json,os;e=os.environ;json.dump({'title':e['T'],'tiktok_caption':e['C'],'youtube_url':e['Y']},open('/tmp/meta.json','w'))"
+          python3 post_tiktok.py
+          git config user.name social-bot; git config user.email social-bot@users.noreply.github.com
+          git add tiktok_posted.json; git commit -qm "tiktok extra" || exit 0
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
